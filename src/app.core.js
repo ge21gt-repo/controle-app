@@ -14,7 +14,8 @@ const PLAT={
 };
 const NOEMBED=["/geonetwork"];
 const D=window.DATA, CM=window.COMMITS, BYK=Object.fromEntries(D.map(o=>[o.k,o]));
-const S={view:"mapa",plat:"treinamento",q:"",s7:true,open:true,who:"",off:new Set(),sel:null,tab:"plat",env:{}};
+const S={view:"home",plat:"treinamento",q:"",s7:true,open:true,who:"",off:new Set(),sel:null,tab:"jira",env:{},ghOnly:false};
+const STEPS=[["jira","Jira"],["gh","GitHub"],["plat","Plataforma"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -26,6 +27,7 @@ function vis(o){
   if(S.open&&o.cat==="done")return false;
   if(S.who&&o.a!==S.who)return false;
   if(S.off.has(o.st))return false;
+  if(S.ghOnly&&!o.gh)return false;
   if(S.q){const q=norm(S.q);if(!norm(o.k+" "+o.s+" "+o.a+" "+(o.orig||"")+" "+o.scr).includes(q))return false}
   return true;
 }
@@ -50,6 +52,7 @@ function renderChips(){
   const base=D.filter(o=>{const f=S.off;S.off=new Set();const r=vis(o);S.off=f;return r});
   const c={};base.forEach(o=>c[o.st]=(c[o.st]||0)+1);
   $("#stChips").innerHTML=ORDER.filter(s=>c[s]).map(s=>`<button class="chip${S.off.has(s)?" off":""}" data-st="${s}"><i style="background:${SC[s]}"></i>${s}<em>${c[s]}</em></button>`).join("");
+  if(S.ghOnly)$("#stChips").insertAdjacentHTML("afterbegin",`<button class="chip ghon" data-ghoff>Só cards com GitHub ✕</button>`);
   $("#count").textContent=D.filter(vis).length+" itens";
 }
 function renderMapa(){
@@ -75,5 +78,6 @@ function renderLista(){
 function render(){
   renderPlats();renderChips();
   document.querySelectorAll("#viewSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
-  S.view==="mapa"?renderMapa():renderLista();
+  document.body.classList.toggle("home",S.view==="home");
+  S.view==="home"?renderHome():S.view==="mapa"?renderMapa():renderLista();
 }

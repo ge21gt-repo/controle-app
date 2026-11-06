@@ -153,6 +153,53 @@ table.lst{width:100%;border-collapse:collapse;background:var(--card);border:1px 
 .flowline span.now{border-top-color:var(--rust);color:var(--rust);font-weight:600}
 .flowline span.blk{border-top-color:var(--ink);color:var(--ink);font-weight:600}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.plats{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.plats h3{display:none}.pl{min-width:170px}.top{grid-template-columns:1fr}.snap{text-align:left}}
+/* ---------- home: Jira → GitHub → Plataforma ---------- */
+body.home .layout{grid-template-columns:1fr}
+body.home .plats{display:none}
+body.home .stchips,body.home .count{display:none}
+body.home main{padding:44px 40px 70px}
+.hero2{max-width:880px;margin:0 auto 34px;text-align:center}
+.hk{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
+.hero2 h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.04;margin:10px 0 14px;text-wrap:balance}
+.hero2 h2 em{font-style:italic;color:var(--rust)}
+.hl{color:var(--muted);font-size:16px;max-width:640px;margin:0 auto;text-wrap:pretty}
+.steps{display:grid;grid-template-columns:1fr 64px 1fr 64px 1fr;align-items:stretch;max-width:1180px;margin:0 auto}
+.arrow{display:flex;align-items:center;justify-content:center}
+.arrow svg{width:52px;stroke:var(--muted)}
+.step{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:26px 26px 22px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s;overflow:hidden;min-height:330px}
+.step::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c)}
+.step:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(22,33,27,.35);border-color:var(--c)}
+.step:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.s1{--c:#2D5BA8}.s2{--c:#16211B}.s3{--c:var(--green)}
+.sn{position:absolute;top:18px;right:22px;font-family:var(--serif);font-size:64px;line-height:1;color:var(--c);opacity:.13}
+.si{width:52px;height:52px;border-radius:12px;background:var(--c);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.si svg{width:28px;height:28px;fill:#fff;stroke:#fff}
+.st2{font-family:var(--serif);font-size:36px;line-height:1}
+.sd{color:var(--muted);font-size:14px;margin-bottom:18px}
+.sbig{font-family:var(--serif);font-size:58px;line-height:.9;color:var(--c)}
+.slab{font-size:13px;color:var(--ink);margin-top:4px}
+.sfoot{font-size:12.5px;color:var(--muted);margin-top:6px}
+.sfoot b{color:var(--rust)}
+.sgo{margin-top:auto;padding-top:18px;font-weight:600;font-size:14px;color:var(--c)}
+.step:hover .sgo{text-decoration:underline;text-underline-offset:3px}
+.quick{max-width:1180px;margin:44px auto 0}
+.quick h3{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:12px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.qp{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:12px 14px;cursor:pointer}
+.qp:hover{border-color:var(--ink)}
+.qp b{font-weight:500}.qp span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.qp .mini{grid-column:1/-1;display:flex;height:4px;border-radius:2px;overflow:hidden;background:var(--line);margin-top:6px}
+.qp .mini i{display:block;height:100%}
+/* drawer tabs como fluxo */
+.tabs{align-items:center;gap:6px;padding:10px 22px}
+.tabs button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--card);border-bottom-width:1px}
+.tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:500}
+.tabs .tn{width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--ink);font-family:var(--mono);font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.tabs button.on .tn{background:var(--rust);color:#fff}
+.tabs button.on .n{background:#3A463E;color:var(--paper)}
+.tarr{color:var(--muted);font-size:16px}
+@media (max-width:980px){.steps{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:44px}.step{min-height:0}}
+.chip.ghon{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -166,7 +213,8 @@ table.lst{width:100%;border-collapse:collapse;background:var(--card);border:1px 
 </header>
 <div class="bar">
   <div class="seg" id="viewSeg">
-    <button data-v="mapa" class="on">Mapa da plataforma</button>
+    <button data-v="home" class="on">Início</button>
+    <button data-v="mapa">Mapa da plataforma</button>
     <button data-v="lista">Lista</button>
   </div>
   <label class="tog"><input type="checkbox" id="fS7" checked> Só Sprint 7</label>
@@ -183,9 +231,7 @@ table.lst{width:100%;border-collapse:collapse;background:var(--card);border:1px 
   <div class="dhead" id="dhead"></div>
   <div class="dsubs" id="dsubs"></div>
   <div class="tabs" id="tabs">
-    <button data-t="plat" class="on">Plataforma <kbd>1</kbd></button>
-    <button data-t="gh">GitHub <kbd>2</kbd></button>
-    <button data-t="jira">Jira <kbd>3</kbd></button>
+
   </div>
   <div class="tbody" id="tbody"></div>
 </aside>
@@ -207,7 +253,8 @@ const PLAT={
 };
 const NOEMBED=["/geonetwork"];
 const D=window.DATA, CM=window.COMMITS, BYK=Object.fromEntries(D.map(o=>[o.k,o]));
-const S={view:"mapa",plat:"treinamento",q:"",s7:true,open:true,who:"",off:new Set(),sel:null,tab:"plat",env:{}};
+const S={view:"home",plat:"treinamento",q:"",s7:true,open:true,who:"",off:new Set(),sel:null,tab:"jira",env:{},ghOnly:false};
+const STEPS=[["jira","Jira"],["gh","GitHub"],["plat","Plataforma"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -219,6 +266,7 @@ function vis(o){
   if(S.open&&o.cat==="done")return false;
   if(S.who&&o.a!==S.who)return false;
   if(S.off.has(o.st))return false;
+  if(S.ghOnly&&!o.gh)return false;
   if(S.q){const q=norm(S.q);if(!norm(o.k+" "+o.s+" "+o.a+" "+(o.orig||"")+" "+o.scr).includes(q))return false}
   return true;
 }
@@ -243,6 +291,7 @@ function renderChips(){
   const base=D.filter(o=>{const f=S.off;S.off=new Set();const r=vis(o);S.off=f;return r});
   const c={};base.forEach(o=>c[o.st]=(c[o.st]||0)+1);
   $("#stChips").innerHTML=ORDER.filter(s=>c[s]).map(s=>`<button class="chip${S.off.has(s)?" off":""}" data-st="${s}"><i style="background:${SC[s]}"></i>${s}<em>${c[s]}</em></button>`).join("");
+  if(S.ghOnly)$("#stChips").insertAdjacentHTML("afterbegin",`<button class="chip ghon" data-ghoff>Só cards com GitHub ✕</button>`);
   $("#count").textContent=D.filter(vis).length+" itens";
 }
 function renderMapa(){
@@ -268,7 +317,57 @@ function renderLista(){
 function render(){
   renderPlats();renderChips();
   document.querySelectorAll("#viewSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
-  S.view==="mapa"?renderMapa():renderLista();
+  document.body.classList.toggle("home",S.view==="home");
+  S.view==="home"?renderHome():S.view==="mapa"?renderMapa():renderLista();
+}
+
+/* ---------- página inicial: Jira → GitHub → Plataforma ---------- */
+function renderHome(){
+  const l=D.filter(vis);
+  const gh=l.filter(o=>o.gh), div=gh.filter(o=>o.gh.state==="closed"&&o.cat!=="done");
+  const plats=Object.keys(PLAT).filter(p=>l.some(o=>o.p===p));
+  const withEnv=l.filter(o=>PLAT[o.p].env.length);
+  const repos=new Set(Object.values(PLAT).flatMap(p=>p.repos));
+  const imp=l.filter(o=>o.st==="Impedido").length, tst=l.filter(o=>o.st==="Em testes").length;
+  const ic={
+    jira:`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="7" height="22" rx="1.5"/><rect x="12.5" y="5" width="7" height="15" rx="1.5"/><rect x="22" y="5" width="7" height="9" rx="1.5"/></svg>`,
+    gh:`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="9" cy="25" r="3"/><circle cx="23" cy="13" r="3"/><path d="M9 10v12M23 16c0 4-4 5-8 5h-3" fill="none" stroke-width="2.4"/></svg>`,
+    plat:`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="2" fill="none" stroke-width="2.4"/><path d="M11 28h10M16 23v5" fill="none" stroke-width="2.4"/><circle cx="16" cy="14" r="3.2"/></svg>`
+  };
+  $("#main").innerHTML=`<section class="hero2">
+    <p class="hk">Como ler este painel</p>
+    <h2>Siga cada tarefa do <em>card</em> até a <em>tela</em>.</h2>
+    <p class="hl">Cada item da Sprint 7 passa por três lugares. Escolha por onde começar — ao abrir um card, as três visões ficam lado a lado, na mesma ordem.</p>
+  </section>
+  <div class="steps">
+    <button class="step s1" data-v="lista" data-gh="0">
+      <span class="sn">1</span><span class="si">${ic.jira}</span>
+      <span class="st2">Jira</span><span class="sd">O que precisa ser feito</span>
+      <span class="sbig">${l.length}</span><span class="slab">cards no board 351</span>
+      <span class="sfoot">${tst} em testes · ${imp} impedidos</span>
+      <span class="sgo">Ver todos os cards →</span>
+    </button>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50M42 3l10 9-10 9" fill="none" stroke-width="2.5"/></svg></span>
+    <button class="step s2" data-v="lista" data-gh="1">
+      <span class="sn">2</span><span class="si">${ic.gh}</span>
+      <span class="st2">GitHub</span><span class="sd">Onde o código está sendo escrito</span>
+      <span class="sbig">${gh.length}</span><span class="slab">cards ligados a issues · ${repos.size} repositórios</span>
+      <span class="sfoot">${div.length?`<b>${div.length}</b> fechados no GitHub e abertos no Jira`:"sem divergências"}</span>
+      <span class="sgo">Ver cards com código →</span>
+    </button>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50M42 3l10 9-10 9" fill="none" stroke-width="2.5"/></svg></span>
+    <button class="step s3" data-v="mapa">
+      <span class="sn">3</span><span class="si">${ic.plat}</span>
+      <span class="st2">Plataforma</span><span class="sd">Onde a tarefa aparece no IDE SP</span>
+      <span class="sbig">${plats.length}</span><span class="slab">sistemas · ${withEnv.length} cards com tela em HOM/DEV</span>
+      <span class="sfoot">Treinamento, SIMM, Portal IDESP, 3D, Atendimento…</span>
+      <span class="sgo">Abrir o mapa da plataforma →</span>
+    </button>
+  </div>
+  <section class="quick">
+    <h3>Ou vá direto a um sistema</h3>
+    <div class="qgrid">${plats.map(p=>{const n=l.filter(o=>o.p===p);return `<button class="qp" data-p="${p}"><b>${PLAT[p].n}</b><span>${n.length} cards</span>${flow(n,"mini")}</button>`}).join("")}</div>
+  </section>`;
 }
 
 /* ---------- drawer ---------- */
@@ -288,7 +387,7 @@ function open(k,tab){
   const ds=$("#dsubs");
   if(fam.length){ds.classList.add("on");ds.innerHTML=`<h4>Tarefa e subtarefas</h4><div class="subl">${fam.map((x,i)=>`<button class="subb${x.k===o.k?" cur":""}" data-go="${x.k}">${dot(x.st)}<span>${i?"":"◆ "}${x.k} · ${esc(x.s)}</span></button>`).join("")}</div>`}
   else{ds.classList.remove("on");ds.innerHTML=""}
-  $("#tabs").innerHTML=[["plat","Plataforma","1"],["gh","GitHub","2"],["jira","Jira","3"]].map(([t,n,kb])=>`<button data-t="${t}" class="${S.tab===t?"on":""}">${n}${t==="gh"&&o.gh?`<span class="n">#${o.gh.num}</span>`:""}<kbd>${kb}</kbd></button>`).join("");
+  $("#tabs").innerHTML=STEPS.map(([t,n],i)=>`${i?'<span class="tarr">→</span>':""}<button data-t="${t}" class="${S.tab===t?"on":""}"><span class="tn">${i+1}</span>${n}${t==="gh"&&o.gh?`<span class="n">#${o.gh.num}</span>`:""}</button>`).join("");
   renderTab();
   $("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");
 }
@@ -338,6 +437,7 @@ function renderTab(){
 }
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
+  if(e.target.closest("[data-ghoff]")){S.ghOnly=false;return render()}
   const t=e.target.closest("[data-k],[data-p],[data-st],[data-v],[data-t],[data-go],[data-close],[data-step],[data-env],[data-s]");
   if(!t)return;
   if(t.dataset.close!==undefined)return close();
@@ -346,13 +446,13 @@ document.addEventListener("click",e=>{
   if(t.dataset.env){S.env[BYK[S.sel].p]=t.dataset.env;return renderTab()}
   if(t.dataset.t){S.tab=t.dataset.t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===S.tab));return renderTab()}
   if(t.dataset.k)return open(t.dataset.k);
-  if(t.dataset.p){S.plat=t.dataset.p;S.view="mapa";return render()}
+  if(t.dataset.p){S.plat=t.dataset.p;S.view="mapa";S.ghOnly=false;return render()}
   if(t.dataset.st){S.off.has(t.dataset.st)?S.off.delete(t.dataset.st):S.off.add(t.dataset.st);return render()}
-  if(t.dataset.v){S.view=t.dataset.v;return render()}
+  if(t.dataset.v){S.view=t.dataset.v;if(t.dataset.gh!==undefined)S.ghOnly=t.dataset.gh==="1";return render()}
   if(t.dataset.s){sortD=sortK===t.dataset.s?-sortD:1;sortK=t.dataset.s;return renderLista()}
 });
 $("#scrim").onclick=close;
-$("#q").oninput=e=>{S.q=e.target.value;
+$("#q").oninput=e=>{S.q=e.target.value;if(S.q&&S.view==="home")S.view="lista";
   if(S.q&&S.view==="mapa"){const l=D.filter(vis);if(l.length&&!l.some(o=>o.p===S.plat))S.plat=l[0].p}
   render()};
 $("#fS7").onchange=e=>{S.s7=e.target.checked;render()};
@@ -365,7 +465,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape")close();
   if(e.key==="j"||e.key==="ArrowDown"){e.preventDefault();const l=visibleOrder(),n=l[l.indexOf(S.sel)+1];n&&open(n)}
   if(e.key==="k"||e.key==="ArrowUp"){e.preventDefault();const l=visibleOrder(),n=l[l.indexOf(S.sel)-1];n&&open(n)}
-  if(["1","2","3"].includes(e.key)){S.tab=["plat","gh","jira"][+e.key-1];open(S.sel)}
+  if(["1","2","3"].includes(e.key)){S.tab=STEPS[+e.key-1][0];open(S.sel)}
 });
 /* ---------- init ---------- */
 [...new Set(D.filter(o=>o.a).map(o=>o.a))].sort().forEach(a=>{const op=document.createElement("option");op.value=a;op.textContent=a;$("#fWho").appendChild(op)});

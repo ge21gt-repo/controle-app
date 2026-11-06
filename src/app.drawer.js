@@ -15,7 +15,7 @@ function open(k,tab){
   const ds=$("#dsubs");
   if(fam.length){ds.classList.add("on");ds.innerHTML=`<h4>Tarefa e subtarefas</h4><div class="subl">${fam.map((x,i)=>`<button class="subb${x.k===o.k?" cur":""}" data-go="${x.k}">${dot(x.st)}<span>${i?"":"◆ "}${x.k} · ${esc(x.s)}</span></button>`).join("")}</div>`}
   else{ds.classList.remove("on");ds.innerHTML=""}
-  $("#tabs").innerHTML=[["plat","Plataforma","1"],["gh","GitHub","2"],["jira","Jira","3"]].map(([t,n,kb])=>`<button data-t="${t}" class="${S.tab===t?"on":""}">${n}${t==="gh"&&o.gh?`<span class="n">#${o.gh.num}</span>`:""}<kbd>${kb}</kbd></button>`).join("");
+  $("#tabs").innerHTML=STEPS.map(([t,n],i)=>`${i?'<span class="tarr">→</span>':""}<button data-t="${t}" class="${S.tab===t?"on":""}"><span class="tn">${i+1}</span>${n}${t==="gh"&&o.gh?`<span class="n">#${o.gh.num}</span>`:""}</button>`).join("");
   renderTab();
   $("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");
 }
@@ -65,6 +65,7 @@ function renderTab(){
 }
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
+  if(e.target.closest("[data-ghoff]")){S.ghOnly=false;return render()}
   const t=e.target.closest("[data-k],[data-p],[data-st],[data-v],[data-t],[data-go],[data-close],[data-step],[data-env],[data-s]");
   if(!t)return;
   if(t.dataset.close!==undefined)return close();
@@ -73,13 +74,13 @@ document.addEventListener("click",e=>{
   if(t.dataset.env){S.env[BYK[S.sel].p]=t.dataset.env;return renderTab()}
   if(t.dataset.t){S.tab=t.dataset.t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===S.tab));return renderTab()}
   if(t.dataset.k)return open(t.dataset.k);
-  if(t.dataset.p){S.plat=t.dataset.p;S.view="mapa";return render()}
+  if(t.dataset.p){S.plat=t.dataset.p;S.view="mapa";S.ghOnly=false;return render()}
   if(t.dataset.st){S.off.has(t.dataset.st)?S.off.delete(t.dataset.st):S.off.add(t.dataset.st);return render()}
-  if(t.dataset.v){S.view=t.dataset.v;return render()}
+  if(t.dataset.v){S.view=t.dataset.v;if(t.dataset.gh!==undefined)S.ghOnly=t.dataset.gh==="1";return render()}
   if(t.dataset.s){sortD=sortK===t.dataset.s?-sortD:1;sortK=t.dataset.s;return renderLista()}
 });
 $("#scrim").onclick=close;
-$("#q").oninput=e=>{S.q=e.target.value;
+$("#q").oninput=e=>{S.q=e.target.value;if(S.q&&S.view==="home")S.view="lista";
   if(S.q&&S.view==="mapa"){const l=D.filter(vis);if(l.length&&!l.some(o=>o.p===S.plat))S.plat=l[0].p}
   render()};
 $("#fS7").onchange=e=>{S.s7=e.target.checked;render()};
@@ -92,7 +93,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape")close();
   if(e.key==="j"||e.key==="ArrowDown"){e.preventDefault();const l=visibleOrder(),n=l[l.indexOf(S.sel)+1];n&&open(n)}
   if(e.key==="k"||e.key==="ArrowUp"){e.preventDefault();const l=visibleOrder(),n=l[l.indexOf(S.sel)-1];n&&open(n)}
-  if(["1","2","3"].includes(e.key)){S.tab=["plat","gh","jira"][+e.key-1];open(S.sel)}
+  if(["1","2","3"].includes(e.key)){S.tab=STEPS[+e.key-1][0];open(S.sel)}
 });
 /* ---------- init ---------- */
 [...new Set(D.filter(o=>o.a).map(o=>o.a))].sort().forEach(a=>{const op=document.createElement("option");op.value=a;op.textContent=a;$("#fWho").appendChild(op)});
