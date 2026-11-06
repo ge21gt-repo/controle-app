@@ -33,4 +33,8 @@ Os arquivos `data/raw_*.json` ficam fora do git (`.gitignore`).
   Para vínculo real por branch/PR, ativar o app **GitHub for Jira** e usar a chave do card no nome da branch.
 
 ## Publicação
-App Amplify `painel-idesp-2026` (conta 111292427077, us-east-1), branch `main`, com autenticação básica.
+**Deploy contínuo:** app Amplify `controle-app` (appId `d3a8kzepqh509p`, conta 111292427077, us-east-1),
+conectado a este repositório. Cada push na `main` roda o `amplify.yml` (`python3 scripts/build.py`)
+e publica `dist/` em https://main.d3a8kzepqh509p.amplifyapp.com (autenticação básica).
+
+O app antigo `painel-idesp-2026` (`dyq41646wjm7h`, deploy manual por zip) pode ser removido.
