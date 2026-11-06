@@ -1,0 +1,100 @@
+/* ---------- drawer ---------- */
+function visibleOrder(){return [...document.querySelectorAll("#main [data-k]")].map(e=>e.dataset.k)}
+function open(k,tab){
+  const o=BYK[k];if(!o)return;S.sel=k;if(tab)S.tab=tab;
+  document.querySelectorAll("#main [data-k]").forEach(e=>e.classList.toggle("sel",e.dataset.k===k));
+  const ep=o.ep&&BYK[o.ep], par=o.par&&BYK[o.par]&&o.par!==o.ep?BYK[o.par]:null;
+  const late=o.due&&o.due<TODAY&&o.cat!=="done";
+  $("#dhead").innerHTML=`<button class="x" data-close title="Fechar (Esc)">×</button><div class="nav2"><button data-step="-1" title="Anterior (k)">↑</button><button data-step="1" title="Próximo (j)">↓</button></div>
+  <div class="crumbs"><span>${PLAT[o.p].n}</span>›<span>${esc(o.scr)}</span>${ep?`›<a data-go="${ep.k}">${esc(ep.s)}</a>`:""}${par?`›<a data-go="${par.k}">${par.k}</a>`:""}</div>
+  <h2>${esc(o.s)}</h2>
+  <div class="facts"><span><b>${o.k}</b> · ${o.t}</span><span>${dot(o.st)} <b>${o.st}</b></span><span>Responsável <b>${esc(o.a||"—")}</b></span><span>Prioridade <b>${o.pr||"—"}</b></span><span>Atualizado <b>${fmt(o.u)}</b> (${days(o.u)} d)</span>${o.due?`<span>Prazo <b style="${late?"color:var(--rust)":""}">${fmt(o.due)}${late?" · vencido":""}</b></span>`:""}</div>`;
+  // family: parent + siblings / subtasks
+  const fam=[];let head=o.t==="Subtarefa"&&par?par:(o.t==="Subtarefa"&&BYK[o.par]?BYK[o.par]:o);
+  if(head.subs.length){fam.push(head);head.subs.forEach(s=>BYK[s]&&fam.push(BYK[s]))}
+  const ds=$("#dsubs");
+  if(fam.length){ds.classList.add("on");ds.innerHTML=`<h4>Tarefa e subtarefas</h4><div class="subl">${fam.map((x,i)=>`<button class="subb${x.k===o.k?" cur":""}" data-go="${x.k}">${dot(x.st)}<span>${i?"":"◆ "}${x.k} · ${esc(x.s)}</span></button>`).join("")}</div>`}
+  else{ds.classList.remove("on");ds.innerHTML=""}
+  $("#tabs").innerHTML=[["plat","Plataforma","1"],["gh","GitHub","2"],["jira","Jira","3"]].map(([t,n,kb])=>`<button data-t="${t}" class="${S.tab===t?"on":""}">${n}${t==="gh"&&o.gh?`<span class="n">#${o.gh.num}</span>`:""}<kbd>${kb}</kbd></button>`).join("");
+  renderTab();
+  $("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");
+}
+function close(){S.sel=null;$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");$("#tbody").innerHTML="";document.querySelectorAll("#main .sel").forEach(e=>e.classList.remove("sel"))}
+function flowLine(o){
+  const seq=["Tarefas pendentes","Em andamento","Em testes","Em aprovação","Em produção","Aprovado pelo cliente"];
+  const i=seq.indexOf(o.st);
+  return `<div class="flowline">${seq.map((s,j)=>`<span class="${o.st==="Impedido"&&j===1?"blk":o.cat==="done"||j<i?"done":j===i?"now":""}">${o.st==="Impedido"&&j===1?"Impedido":s}</span>`).join("")}</div>`;
+}
+function renderTab(){
+  const o=BYK[S.sel], P=PLAT[o.p], tb=$("#tbody");
+  if(S.tab==="plat"){
+    const envs=P.env;
+    const ek=S.env[o.p]||(envs[0]||[])[0];
+    const base=(envs.find(e=>e[0]===ek)||envs[0]||[])[1];
+    const url=base&&(o.path!==""||o.p==="mapas3d")?base+(o.path||"/"):base?base+"/":"";
+    const blocked=NOEMBED.some(x=>(o.path||"").startsWith(x));
+    tb.innerHTML=`${flowLine(o)}
+    <dl class="locate"><dt>Sistema</dt><dd><b>${P.n}</b></dd><dt>Onde na tela</dt><dd><b>${esc(o.scr)}</b>${o.path?` · <code>${esc(o.path)}</code>`:""}</dd>
+    <dt>Ambiente</dt><dd class="envpick">${envs.length?envs.map(e=>`<button data-env="${e[0]}" class="${e[0]===ek?"on":""}">${e[0]}</button>`).join(""):`<span class="hint">sem endereço conhecido</span>`}<span class="hint">${o.st==="Em produção"||o.st==="Aprovado pelo cliente"?"Item já publicado: confira em HOM.":o.st==="Em testes"?"Em testes: normalmente validado em HOM.":"Em desenvolvimento: confira em DEV quando houver."}</span></dd></dl>
+    ${url&&!blocked?`<div class="frame"><div class="fb"><span class="u">${esc(url)}</span><a href="${url}" target="_blank" rel="noopener">Abrir em nova aba ↗</a></div><iframe src="${url}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+      <p class="hint">A tela abre ao vivo dentro da janela. Telas que pedem login mostram a página de entrada: faça login nesta janela ou abra em nova aba.</p>`
+    :`<div class="frame"><div class="noembed"><b>${blocked?"Este sistema bloqueia exibição embutida.":"Sem endereço de homologação cadastrado para esta plataforma."}</b>${url?`<a class="btn" href="${url}" target="_blank" rel="noopener">Abrir ${esc(url.replace("https://",""))} ↗</a>`:""}<span class="hint">${o.p==="certidao"?"Os endereços de DEV/HOM das Certidões não estavam na lista que você passou. Me mande que eu incluo.":""}</span></div></div>`}`;
+  }
+  if(S.tab==="gh"){
+    let h="";
+    if(o.gh){const g=o.gh;
+      h+=`<div class="card"><h4><span class="pill ${g.state}">${g.state==="open"?"aberta":"fechada"}</span> <a href="${g.url}" target="_blank" rel="noopener">ge21gt-repo/treinamento #${g.num}</a></h4><p style="color:var(--ink);margin-bottom:10px">${esc(g.title)}</p>
+      <dl class="ghis"><dt>Aberta por</dt><dd>${esc(g.user)}</dd><dt>Comentários</dt><dd>${g.comments}</dd><dt>Última atualização</dt><dd>${fmt(g.updated)}</dd>${g.closed?`<dt>Fechada em</dt><dd>${fmt(g.closed)}</dd>`:""}</dl>
+      ${g.prs.length?`<h4 style="margin-top:12px">Pull requests que citam esta issue</h4><ul class="cm">${g.prs.map(p=>`<li><code>#${p.n}</code><a href="${p.url}" target="_blank" rel="noopener">${esc(p.t)}</a><span class="w">${p.merged?"merge "+fmt(p.merged):""}</span></li>`).join("")}</ul>`:""}
+      <div style="margin-top:12px;display:flex;gap:8px"><a class="btn" href="${g.url}" target="_blank" rel="noopener">Abrir issue ↗</a></div></div>`;
+      if(o.cat!=="done"&&g.state==="closed")h+=`<div class="card warn"><p><b style="color:var(--ink)">Divergência:</b> a issue já está fechada no GitHub, mas o card segue em "${o.st}" no Jira.</p></div>`;
+    } else {
+      h+=`<div class="card warn"><h4>Sem vínculo direto no GitHub</h4><p>Este card não tem branch, commit ou PR ligado no Jira, e não achei issue correspondente no GitHub. Abaixo, os repositórios e commits recentes da plataforma <b>${P.n}</b>, para localizar o trabalho.</p></div>`;
+    }
+    P.repos.forEach(r=>{const c=CM[r]||[];
+      h+=`<div class="card"><h4><a href="https://github.com/${r}" target="_blank" rel="noopener">github.com/${r}</a><a class="btn ghost" style="margin-left:auto;padding:3px 9px;font-size:12px" href="https://github.com/${r}/pulls" target="_blank" rel="noopener">PRs ↗</a><a class="btn ghost" style="padding:3px 9px;font-size:12px" href="https://github.com/${r}/search?q=${encodeURIComponent(o.orig||o.k)}&type=commits" target="_blank" rel="noopener">Buscar ${esc(o.orig||o.k)} ↗</a></h4>
+      ${c.length?`<ul class="cm">${c.map(x=>`<li><code><a href="${x.url}" target="_blank" rel="noopener">${x.sha}</a></code><span>${esc(x.m)}</span><span class="w">${esc(x.who)} · ${fmt(x.d)}</span></li>`).join("")}</ul>`:`<p>Sem commits legíveis.</p>`}</div>`});
+    if(!P.repos.length)h+=`<div class="card"><p>Não encontrei repositório desta plataforma entre os que sua conta do GitHub enxerga. Os do SIMM e do Portal IDESP devem estar em outra organização ou em outro servidor Git.</p></div>`;
+    tb.innerHTML=h;
+  }
+  if(S.tab==="jira"){
+    tb.innerHTML=`${flowLine(o)}<div class="card"><h4>${o.k} · ${o.t}${o.orig?` · espelho de <a href="https://grupoge21.atlassian.net/browse/${o.orig}" target="_blank" rel="noopener">${o.orig}</a>`:""}</h4><p>${esc(o.d)||"Sem descrição."}</p>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://grupoge21.atlassian.net/browse/${o.k}" target="_blank" rel="noopener">Abrir no Jira ↗</a><a class="btn ghost" href="https://grupoge21.atlassian.net/jira/software/c/projects/PI2/boards/351?selectedIssue=${o.k}" target="_blank" rel="noopener">Ver no board 351 ↗</a></div></div>
+    <dl class="locate"><dt>Épico</dt><dd>${o.ep&&BYK[o.ep]?`<a href="#" data-go="${o.ep}">${esc(BYK[o.ep].s)}</a>`:"—"}</dd><dt>Criado</dt><dd>${fmt(o.c)}/${o.c.slice(0,4)}</dd><dt>Sprint 7</dt><dd>${o.s7?"sim":"não"}</dd></dl>`;
+  }
+}
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-k],[data-p],[data-st],[data-v],[data-t],[data-go],[data-close],[data-step],[data-env],[data-s]");
+  if(!t)return;
+  if(t.dataset.close!==undefined)return close();
+  if(t.dataset.step){const l=visibleOrder(),i=l.indexOf(S.sel),n=l[i+ +t.dataset.step];if(n)open(n);return}
+  if(t.dataset.go){e.preventDefault();return open(t.dataset.go)}
+  if(t.dataset.env){S.env[BYK[S.sel].p]=t.dataset.env;return renderTab()}
+  if(t.dataset.t){S.tab=t.dataset.t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===S.tab));return renderTab()}
+  if(t.dataset.k)return open(t.dataset.k);
+  if(t.dataset.p){S.plat=t.dataset.p;S.view="mapa";return render()}
+  if(t.dataset.st){S.off.has(t.dataset.st)?S.off.delete(t.dataset.st):S.off.add(t.dataset.st);return render()}
+  if(t.dataset.v){S.view=t.dataset.v;return render()}
+  if(t.dataset.s){sortD=sortK===t.dataset.s?-sortD:1;sortK=t.dataset.s;return renderLista()}
+});
+$("#scrim").onclick=close;
+$("#q").oninput=e=>{S.q=e.target.value;
+  if(S.q&&S.view==="mapa"){const l=D.filter(vis);if(l.length&&!l.some(o=>o.p===S.plat))S.plat=l[0].p}
+  render()};
+$("#fS7").onchange=e=>{S.s7=e.target.checked;render()};
+$("#fOpen").onchange=e=>{S.open=e.target.checked;render()};
+$("#fWho").onchange=e=>{S.who=e.target.value;render()};
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,select")){if(e.key==="Escape")e.target.blur();return}
+  if(e.key==="/"){e.preventDefault();$("#q").focus();return}
+  if(!S.sel)return;
+  if(e.key==="Escape")close();
+  if(e.key==="j"||e.key==="ArrowDown"){e.preventDefault();const l=visibleOrder(),n=l[l.indexOf(S.sel)+1];n&&open(n)}
+  if(e.key==="k"||e.key==="ArrowUp"){e.preventDefault();const l=visibleOrder(),n=l[l.indexOf(S.sel)-1];n&&open(n)}
+  if(["1","2","3"].includes(e.key)){S.tab=["plat","gh","jira"][+e.key-1];open(S.sel)}
+});
+/* ---------- init ---------- */
+[...new Set(D.filter(o=>o.a).map(o=>o.a))].sort().forEach(a=>{const op=document.createElement("option");op.value=a;op.textContent=a;$("#fWho").appendChild(op)});
+$("#snap").innerHTML=`Retrato de <b>06/11/2026, 14h</b><br>Jira board 351 · GitHub ge21gt-repo`;
+render();

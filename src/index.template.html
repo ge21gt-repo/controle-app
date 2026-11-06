@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel IDESP 2026 · Jira × GitHub × Plataforma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="kick">GE21 · Projeto IDESP 2026 (PI2)</div>
+    <h1>Onde está cada tarefa</h1>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="Buscar card, título, pessoa…  ( / )" autocomplete="off"></div>
+  <div class="snap" id="snap"></div>
+</header>
+<div class="bar">
+  <div class="seg" id="viewSeg">
+    <button data-v="mapa" class="on">Mapa da plataforma</button>
+    <button data-v="lista">Lista</button>
+  </div>
+  <label class="tog"><input type="checkbox" id="fS7" checked> Só Sprint 7</label>
+  <label class="tog"><input type="checkbox" id="fOpen" checked> Ocultar concluídos</label>
+  <select id="fWho"><option value="">Todos os responsáveis</option></select>
+  <div class="stchips" id="stChips"></div>
+  <div class="count" id="count"></div>
+</div>
+<div class="layout">
+  <nav class="plats" id="plats"></nav>
+  <main id="main"></main>
+</div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead" id="dhead"></div>
+  <div class="dsubs" id="dsubs"></div>
+  <div class="tabs" id="tabs">
+    <button data-t="plat" class="on">Plataforma <kbd>1</kbd></button>
+    <button data-t="gh">GitHub <kbd>2</kbd></button>
+    <button data-t="jira">Jira <kbd>3</kbd></button>
+  </div>
+  <div class="tbody" id="tbody"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<script>/*DATA*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+data/raw_*.json
+site.zip
+.env
+*.pw
+__pycache__/
