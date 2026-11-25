@@ -31,6 +31,7 @@
   <label class="tog"><input type="checkbox" id="fOpen" checked> Ocultar concluídos</label>
   <select id="fWho"><option value="">Todas as pessoas</option></select>
   <select id="fSys" class="only-hist"><option value="">Todos os sistemas</option></select>
+  <button type="button" id="fPlan" class="chip planf" hidden>Divergentes Planilha × Jira <em id="fPlanN">0</em></button>
   <div class="stchips" id="stChips"></div>
   <div class="count" id="count"></div>
 </div>
@@ -47,6 +48,12 @@
   <div class="tbody" id="tbody"></div>
 </aside>
 <div class="scrim" id="scrim"></div>
+<div class="pmodal" id="planModal" hidden>
+  <div class="pbox" role="dialog" aria-modal="true" aria-labelledby="planTitle">
+    <button class="x" type="button" data-plan-close title="Fechar">×</button>
+    <div id="planBody"></div>
+  </div>
+</div>
 <script>/*DATA*/</script>
 <script>/*JS*/</script>
 </body>

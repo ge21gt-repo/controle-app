@@ -8,7 +8,7 @@ function open(k,tab){
   $("#dhead").innerHTML=`<button class="x" data-close title="Fechar (Esc)">×</button><div class="nav2"><button data-step="-1" title="Anterior (k)">↑</button><button data-step="1" title="Próximo (j)">↓</button></div>
   <div class="crumbs"><span>${PLAT[o.p].n}</span>›<span>${esc(o.scr)}</span>${ep?`›<a data-go="${ep.k}">${esc(ep.s)}</a>`:""}${par?`›<a data-go="${par.k}">${par.k}</a>`:""}</div>
   <h2>${esc(o.s)}</h2>
-  <div class="facts"><span><b>${o.k}</b> · ${o.t}</span><span>${dot(o.st)} <b>${o.st}</b></span><span>Responsável <b>${esc(o.a||"—")}</b></span><span>Prioridade <b>${o.pr||"—"}</b></span><span>Atualizado <b>${fmt(o.u)}</b> (${days(o.u)} d)</span>${o.due?`<span>Prazo <b style="${late?"color:var(--rust)":""}">${fmt(o.due)}${late?" · vencido":""}</b></span>`:""}</div>`;
+  <div class="facts"><span><b>${o.k}</b>${planBadge(o.k)} · ${o.t}</span><span>${dot(o.st)} <b>${o.st}</b></span><span>Responsável <b>${esc(o.a||"—")}</b></span><span>Prioridade <b>${o.pr||"—"}</b></span><span>Atualizado <b>${fmt(o.u)}</b> (${days(o.u)} d)</span>${o.due?`<span>Prazo <b style="${late?"color:var(--rust)":""}">${fmt(o.due)}${late?" · vencido":""}</b></span>`:""}</div>`;
   // family: parent + siblings / subtasks
   const fam=[];let head=o.t==="Subtarefa"&&par?par:(o.t==="Subtarefa"&&BYK[o.par]?BYK[o.par]:o);
   if(head.subs.length){fam.push(head);head.subs.forEach(s=>BYK[s]&&fam.push(BYK[s]))}
@@ -21,7 +21,38 @@ function open(k,tab){
 }
 function close(){S.sel=null;$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");$("#tbody").innerHTML="";document.querySelectorAll("#main .sel").forEach(e=>e.classList.remove("sel"))}
 /* Extensão do card do Jira. Devolve HTML (botão, popup) sem reescrever a ficha. */
-function cardExtras(o){return ""}
+function cardExtras(o){return planBadge(o.k)}
+function closePlan(){const m=$("#planModal");if(!m)return;m.hidden=true;m.setAttribute("aria-hidden","true")}
+function openPlan(key){
+  const r=planRow(key);if(!r)return;
+  const s=r.sheet||{}, j=r.jira||{}, live=BYK[key];
+  const jSum=(live&&live.s)||j.summary||"";
+  const jSt=(live&&live.st)||j.status||"";
+  const jWho=personName((live&&live.a)||j.assignee||"");
+  const jSprint=(j.sprint||"").replace(/\s*\([^)]*\)\s*$/,"");
+  const div=r.divergenceFlag==="divergente";
+  const cell=(label,a,b,hot)=>`<div class="pc${hot?" hot":""}">${label}</div><div class="pv${hot?" hot":""}">${esc(a)||"—"}</div><div class="pv${hot?" hot":""}">${esc(b)||"—"}</div>`;
+  const url=j.url||`https://grupoge21.atlassian.net/browse/${key}`;
+  $("#planBody").innerHTML=`<p class="hk">Planilha × Jira</p><h2 id="planTitle">${esc(key)}</h2>
+    ${div?`<p class="preason">${esc(r.divergenceReason||"Situação divergente")}</p>`:`<p class="pok">Situação compatível entre a planilha e o Jira.</p>`}
+    <div class="pgrid">
+      <div class="ph">Campo</div><div class="ph">Planilha</div><div class="ph">Jira</div>
+      ${cell("Título",s.titulo,jSum,norm(s.titulo)!==norm(jSum))}
+      ${cell("Status",s.statusEfetivo||s.status,jSt,div)}
+      ${cell("Módulo",s.modulo,j.epic||"")}
+      ${cell("Prioridade",s.prioridade,(live&&live.pr)||"")}
+      ${cell("Responsável","",jWho)}
+      ${cell("Sprint solicitada",s.solicitada,"")}
+      ${cell("Sprint lançada",s.lancado,"")}
+      ${cell("Sprint concluída",s.concluido,"")}
+      ${cell("Sprint no Jira","",jSprint)}
+    </div>
+    <h3>Observações</h3>
+    <p class="pobs">${esc(s.observacoes)||"Sem observações na planilha."}</p>
+    <div class="cardacts"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Abrir no Jira ↗</a></div>
+    <p class="hint">Planilha ${esc(PLAN.sprintSheet||"")} · gerada em ${esc((r.generatedAt||PLAN.generatedAt||"").replace("T"," ").slice(0,16))}</p>`;
+  const m=$("#planModal");m.hidden=false;m.setAttribute("aria-hidden","false");
+}
 function flowLine(o){
   const seq=["Tarefas pendentes","Em andamento","Em testes","Em aprovação","Em produção","Aprovado pelo cliente"];
   const i=seq.indexOf(o.st);
@@ -67,6 +98,11 @@ function renderTab(){
 }
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
+  const planBtn=e.target.closest("[data-plan]");
+  if(planBtn){e.preventDefault();e.stopPropagation();openPlan(planBtn.dataset.plan);return}
+  if(e.target.closest("[data-plan-close]")){closePlan();return}
+  if(e.target.id==="planModal"){closePlan();return}
+  if(e.target.closest("#fPlan")){S.planList=!S.planList;return render()}
   if(e.target.closest("[data-ghoff]")){S.ghOnly=false;return render()}
   const t=e.target.closest("[data-k],[data-p],[data-st],[data-v],[data-t],[data-go],[data-close],[data-step],[data-env],[data-s]");
   if(!t)return;
@@ -78,7 +114,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.k)return open(t.dataset.k);
   if(t.dataset.p){S.plat=t.dataset.p;S.view="mapa";S.ghOnly=false;return render()}
   if(t.dataset.st){S.off.has(t.dataset.st)?S.off.delete(t.dataset.st):S.off.add(t.dataset.st);return render()}
-  if(t.dataset.v){S.view=t.dataset.v;if(t.dataset.gh!==undefined)S.ghOnly=t.dataset.gh==="1";history.replaceState(null,"","#"+S.view);return render()}
+  if(t.dataset.v){S.planList=false;S.view=t.dataset.v;if(t.dataset.gh!==undefined)S.ghOnly=t.dataset.gh==="1";history.replaceState(null,"","#"+S.view);return render()}
   if(t.dataset.s){sortD=sortK===t.dataset.s?-sortD:1;sortK=t.dataset.s;return renderLista()}
 });
 $("#scrim").onclick=close;
@@ -90,10 +126,11 @@ $("#fOpen").onchange=e=>{S.open=e.target.checked;render()};
 $("#fSys").onchange=e=>{S.sys=e.target.value;render()};
 $("#fWho").onchange=e=>{S.who=e.target.value;render()};
 document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&$("#planModal")&&!$("#planModal").hidden){closePlan();return}
   if(e.target.matches("input,select")){if(e.key==="Escape")e.target.blur();return}
   if(e.key==="/"){e.preventDefault();$("#q").focus();return}
   if(!S.sel)return;
-  if(e.key==="Escape")close();
+  if(e.key==="Escape"){close();return}
   if(e.key==="j"||e.key==="ArrowDown"){e.preventDefault();const l=visibleOrder(),n=l[l.indexOf(S.sel)+1];n&&open(n)}
   if(e.key==="k"||e.key==="ArrowUp"){e.preventDefault();const l=visibleOrder(),n=l[l.indexOf(S.sel)-1];n&&open(n)}
   if(["1","2","3"].includes(e.key)){S.tab=STEPS[+e.key-1][0];open(S.sel)}
