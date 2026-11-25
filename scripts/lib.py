@@ -80,6 +80,8 @@ ALIASES = {
     "wagmiranda190-cell": "Wagner Miranda Alexandre",
     "wagner alexandre": "Wagner Miranda Alexandre",
     "davi couto": "Davi Couto",
+    "eduardo.souza": "Eduardo Souza",
+    "eduardo souza": "Eduardo Souza",
     "christian rezende freitas": "Christian Rezende Freitas",
     "tatiana brant": "Tatiana Brant",
     "vitoria marche": "Vitoria Marche",
@@ -95,6 +97,16 @@ ALIASES = {
     "laudares": "Sandro Laudares",
     "devin-ai-integration[bot]": "Devin AI",
     "devin ai": "Devin AI",
+}
+
+# Quem saiu do time deixa de aparecer como membro atual no painel.
+# O histórico continua atribuído ao nome antigo.
+FORMER_TEAM = frozenset({"Davi Couto"})
+
+# Plataformas que cada pessoa da equipe cobre hoje.
+# Eduardo Souza assumiu as áreas que eram do Davi Couto.
+TEAM_AREAS = {
+    "Eduardo Souza": ("mapas3d", "certidao"),
 }
 
 # JWT (eyJ…) ou token opaco longo depois de "Bearer". Um UUID não é credencial.
