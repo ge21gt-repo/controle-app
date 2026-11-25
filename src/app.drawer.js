@@ -20,6 +20,8 @@ function open(k,tab){
   $("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");
 }
 function close(){S.sel=null;$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");$("#tbody").innerHTML="";document.querySelectorAll("#main .sel").forEach(e=>e.classList.remove("sel"))}
+/* Extensão do card do Jira. Devolve HTML (botão, popup) sem reescrever a ficha. */
+function cardExtras(o){return ""}
 function flowLine(o){
   const seq=["Tarefas pendentes","Em andamento","Em testes","Em aprovação","Em produção","Aprovado pelo cliente"];
   const i=seq.indexOf(o.st);
@@ -58,8 +60,8 @@ function renderTab(){
     tb.innerHTML=h;
   }
   if(S.tab==="jira"){
-    tb.innerHTML=`${flowLine(o)}<div class="card"><h4>${o.k} · ${o.t}${o.orig?` · espelho de <a href="https://grupoge21.atlassian.net/browse/${o.orig}" target="_blank" rel="noopener">${o.orig}</a>`:""}</h4><p>${esc(o.d)||"Sem descrição."}</p>
-    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://grupoge21.atlassian.net/browse/${o.k}" target="_blank" rel="noopener">Abrir no Jira ↗</a><a class="btn ghost" href="https://grupoge21.atlassian.net/jira/software/c/projects/PI2/boards/351?selectedIssue=${o.k}" target="_blank" rel="noopener">Ver no board 351 ↗</a></div></div>
+    tb.innerHTML=`${flowLine(o)}<div class="card" data-card="${o.k}"><h4>${o.k} · ${o.t}${o.orig?` · espelho de <a href="https://grupoge21.atlassian.net/browse/${o.orig}" target="_blank" rel="noopener">${o.orig}</a>`:""}</h4><p>${esc(o.d)||"Sem descrição."}</p>
+    <div class="cardacts">${cardExtras(o)}<a class="btn" href="https://grupoge21.atlassian.net/browse/${o.k}" target="_blank" rel="noopener">Abrir no Jira ↗</a><a class="btn ghost" href="https://grupoge21.atlassian.net/jira/software/c/projects/PI2/boards/351?selectedIssue=${o.k}" target="_blank" rel="noopener">Ver no board 351 ↗</a></div></div>
     <dl class="locate"><dt>Épico</dt><dd>${o.ep&&BYK[o.ep]?`<a href="#" data-go="${o.ep}">${esc(BYK[o.ep].s)}</a>`:"—"}</dd><dt>Criado</dt><dd>${fmt(o.c)}/${o.c.slice(0,4)}</dd><dt>Sprints</dt><dd>${sprintsOf(o).map(sprintLabel).join(", ")||"—"}</dd></dl>`;
   }
 }
@@ -104,8 +106,8 @@ sprintSel.innerHTML=`<option value="">Todas as sprints</option>`+((M.sprints&&M.
 if([...sprintSel.options].some(o=>o.value===S.sprint))sprintSel.value=S.sprint;
 const sysSel=$("#fSys");
 Object.keys(PLAT).filter(p=>p!=="outros").forEach(p=>{const op=document.createElement("option");op.value=p;op.textContent=PLAT[p].n;sysSel.appendChild(op)});
-const bits=[M.jira?"Jira ao vivo":"Jira · retrato", M.github?"GitHub coletado":"GitHub ge21gt-repo"];
-$("#snap").innerHTML=`Retrato de <b>${esc(M.label||"06/11/2026, 14h")}</b><br>${bits.join(" · ")}`;
+const when=M.label?`<span class="snapsub">Atualizado em ${esc(M.label)}</span>`:"";
+$("#snap").innerHTML=`<span class="snapmain">Retrato dinâmico JIRA - Github e interfaces: muda diariamente as 8h</span>${when}`;
 const boot=(location.hash||"").replace("#","");
 if(["home","mapa","lista","hist"].includes(boot))S.view=boot;
 render();

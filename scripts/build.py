@@ -1,5 +1,5 @@
 """Monta dist/index.html (arquivo único) a partir de src/ + data/."""
-import json, os, sys
+import json, os, shutil, sys
 sys.path.insert(0, "scripts")
 import lib
 s = lambda p: open(p, encoding="utf-8").read()
@@ -24,4 +24,9 @@ h = h.replace("/*JS*/", "\n".join([
 os.makedirs("dist", exist_ok=True)
 lib.assert_public(h, "dist/index.html")
 open("dist/index.html", "w", encoding="utf-8").write(h)
+logo = os.path.join("src", "assets", "ge21gt.png")
+if not os.path.exists(logo):
+    raise SystemExit("falta src/assets/ge21gt.png")
+os.makedirs(os.path.join("dist", "assets"), exist_ok=True)
+shutil.copyfile(logo, os.path.join("dist", "assets", "ge21gt.png"))
 print("dist/index.html", len(h), "bytes")
