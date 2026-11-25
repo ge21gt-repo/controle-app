@@ -22,10 +22,13 @@
     <button data-v="home" class="on">Início</button>
     <button data-v="mapa">Mapa da plataforma</button>
     <button data-v="lista">Lista</button>
+    <button data-v="hist">Histórico</button>
   </div>
-  <label class="tog"><input type="checkbox" id="fS7" checked> Só Sprint 7</label>
+  <label class="tog" for="fSprint">Sprint</label>
+  <select id="fSprint"></select>
   <label class="tog"><input type="checkbox" id="fOpen" checked> Ocultar concluídos</label>
-  <select id="fWho"><option value="">Todos os responsáveis</option></select>
+  <select id="fWho"><option value="">Todas as pessoas</option></select>
+  <select id="fSys" class="only-hist"><option value="">Todos os sistemas</option></select>
   <div class="stchips" id="stChips"></div>
   <div class="count" id="count"></div>
 </div>

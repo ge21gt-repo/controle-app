@@ -11,10 +11,10 @@ function renderHome(){
     gh:`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="9" cy="25" r="3"/><circle cx="23" cy="13" r="3"/><path d="M9 10v12M23 16c0 4-4 5-8 5h-3" fill="none" stroke-width="2.4"/></svg>`,
     plat:`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="2" fill="none" stroke-width="2.4"/><path d="M11 28h10M16 23v5" fill="none" stroke-width="2.4"/><circle cx="16" cy="14" r="3.2"/></svg>`
   };
-  $("#main").innerHTML=`<section class="hero2">
+  $("#main").innerHTML=`${emptySprint()}<section class="hero2">
     <p class="hk">Como ler este painel</p>
     <h2>Siga cada tarefa do <em>card</em> até a <em>tela</em>.</h2>
-    <p class="hl">Cada item da Sprint 7 passa por três lugares. Escolha por onde começar — ao abrir um card, as três visões ficam lado a lado, na mesma ordem.</p>
+    <p class="hl">Cada item de ${esc(sprintLabel())} passa por três lugares. Escolha por onde começar — ao abrir um card, as três visões ficam lado a lado, na mesma ordem.</p>
   </section>
   <div class="steps">
     <button class="step s1" data-v="lista" data-gh="0">
