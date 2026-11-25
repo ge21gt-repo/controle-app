@@ -1,5 +1,5 @@
 """Cruza Jira x GitHub x telas da plataforma. Entrada: data/raw_*.json. Saída: data/issues.json."""
-import json,re,unicodedata,collections
+import json,os,re,unicodedata,collections
 I=json.load(open("data/raw_jira.json")); gh=json.load(open("data/raw_github_issues.json"))
 def n(s): return unicodedata.normalize("NFD",s.lower()).encode("ascii","ignore").decode()
 def txt(x):
@@ -62,10 +62,16 @@ for i in I:
     if m and int(m.group(1)) in ghn:
         x=ghn[int(m.group(1))]; g={"url":x["html_url"],"num":x["number"],"state":x["state"],"title":x["title"],"user":x["user"],"comments":x["comments"],"updated":x["updated_at"][:10],"closed":(x.get("closed_at") or "")[:10],"prs":[{"n":q["number"],"t":q["title"],"url":q["html_url"],"merged":(q.get("merged_at") or "")[:10]} for q in prmap.get(x["number"],[])]}
     om=re.match(r"\[([A-Z0-9]+-\d+)\]",f["summary"])
-    out.append(dict(k=i["key"],s=f["summary"],st=f["status"]["name"],cat=f["status"]["statusCategory"]["key"],a=(f.get("assignee") or {}).get("displayName",""),t=f["issuetype"]["name"],pr=(f.get("priority") or {}).get("name",""),u=f["updated"][:10],c=f["created"][:10],due=f.get("duedate"),ep=ep,par=(f.get("parent") or {}).get("key"),subs=[x["key"] for x in f.get("subtasks",[])],sp=bool([1 for x in (f.get("customfield_10020") or [])]) ,orig=om.group(1) if om else None,d=re.sub(r"\s+"," ",txt(f.get("description") or {}))[:420],p=p,scr=sc[0],path=sc[1],gh=g))
-# sprint flag from earlier pull
-s7={i["key"] for i in json.load(open("data/raw_sprint.json")) if (i["fields"].get("sprint") or {}).get("name")=="Quadro Sprint 7"}
-for o in out: o["s7"]=o["k"] in s7
+    sps=[]
+    for s in (f.get("customfield_10020") or []):
+        if isinstance(s, dict) and s.get("name") and s["name"] not in sps: sps.append(s["name"])
+    out.append(dict(k=i["key"],s=f["summary"],st=f["status"]["name"],cat=f["status"]["statusCategory"]["key"],a=(f.get("assignee") or {}).get("displayName",""),t=f["issuetype"]["name"],pr=(f.get("priority") or {}).get("name",""),u=f["updated"][:10],c=f["created"][:10],due=f.get("duedate"),ep=ep,par=(f.get("parent") or {}).get("key"),subs=[x["key"] for x in f.get("subtasks",[])],sp=bool(sps),sps=sps,orig=om.group(1) if om else None,d=re.sub(r"\s+"," ",txt(f.get("description") or {}))[:420],p=p,scr=sc[0],path=sc[1],gh=g))
+# compatibilidade com a coleta antiga, que marcava a Sprint 7 num arquivo à parte
+if os.path.exists("data/raw_sprint.json"):
+    s7={i["key"] for i in json.load(open("data/raw_sprint.json")) if "Sprint 7" in ((i["fields"].get("sprint") or {}).get("name") or "")}
+    for o in out:
+        if o["k"] in s7 and "Quadro Sprint 7" not in o["sps"]: o["sps"].append("Quadro Sprint 7")
+for o in out: o["s7"]=any("Sprint 7" in (n or "") for n in o["sps"])
 json.dump(out,open("data/issues.json","w"),ensure_ascii=False)
 c=collections.Counter((o["p"],o["scr"]) for o in out if o["cat"]!="done")
 for k,v in sorted(c.items()): print(v,k)

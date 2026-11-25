@@ -1,0 +1,46 @@
+"""Coleta diária: Jira, GitHub, páginas públicas e histórico.
+
+Segredos (nunca no repositório):
+  JIRA_EMAIL, JIRA_TOKEN     API do Jira em grupoge21.atlassian.net
+  GH_READ_TOKEN              leitura da org ge21gt-repo (ou GITHUB_TOKEN)
+
+Sem esses segredos o script termina com sucesso e só atualiza o que dá
+(páginas públicas e o histórico já gravado), para o workflow não ficar
+vermelho antes da configuração.
+"""
+import os, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def run(script):
+    proc = subprocess.run([sys.executable, os.path.join(HERE, script)], cwd=lib.ROOT)
+    if proc.returncode != 0:
+        raise SystemExit(f"{script} terminou com código {proc.returncode}")
+
+
+def main():
+    os.chdir(lib.ROOT)
+    if os.environ.get("JIRA_EMAIL") and os.environ.get("JIRA_TOKEN"):
+        run("fetch_jira.py")
+        if os.path.exists("data/raw_jira.json"):
+            run("transform.py")
+    else:
+        print("sem segredo do Jira — cards atuais preservados")
+    if os.environ.get("GH_READ_TOKEN") or os.environ.get("GITHUB_TOKEN"):
+        run("fetch_github.py")
+    else:
+        print("sem GH_READ_TOKEN — atividade de código preservada")
+    run("probe_pages.py")
+    extras = [a for a in sys.argv[1:] if a.endswith(".json")]
+    proc = subprocess.run([sys.executable, os.path.join(HERE, "history.py"), *extras], cwd=lib.ROOT)
+    if proc.returncode != 0:
+        raise SystemExit(f"history.py terminou com código {proc.returncode}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

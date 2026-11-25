@@ -192,3 +192,47 @@ body.home main{padding:44px 40px 70px}
 .tarr{color:var(--muted);font-size:16px}
 @media (max-width:980px){.steps{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:44px}.step{min-height:0}}
 .chip.ghon{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* ---------- histórico ---------- */
+.only-hist{display:none}
+body.hist .only-hist{display:inline-block}
+body.hist .layout{grid-template-columns:1fr}
+body.hist .plats{display:none}
+body.hist .stchips{display:none}
+body.hist .tog:has(#fOpen){display:none}
+body.hist main{padding:36px 40px 80px}
+.banner{max-width:880px;margin:0 auto 22px;background:#F3E7DD;border:1px solid #E7CDB9;border-radius:10px;padding:12px 16px;color:var(--ink);font-size:13.5px;text-align:left}
+.banner p+p{margin-top:6px}
+.banner code{font-family:var(--mono);font-size:12px}
+.hhead{max-width:980px;margin:0 auto 8px}
+.hhead h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,48px);line-height:1.05;margin:8px 0 10px}
+.htools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px}
+.hchips{display:flex;flex-wrap:wrap;gap:6px}
+.hmeta{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.hday{max-width:980px;margin:22px auto 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hday>header{display:flex;align-items:baseline;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:#F0ECE2}
+.hday>header h3{font-family:var(--serif);font-weight:400;font-size:22px}
+.hday>header p{color:var(--muted);font-size:12.5px}
+.hday>header span{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.hwho{padding:14px 18px 6px;border-top:1px solid var(--line)}
+.hwho:first-of-type{border-top:0}
+.hav{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.hav b{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-weight:500;font-size:13px}
+.hav strong{font-weight:500;display:block;line-height:1.2}
+.hav em{font-style:normal;color:var(--muted);font-size:12px}
+.ev{display:grid;grid-template-columns:48px auto auto 1fr auto;gap:8px 10px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line);font-size:13px}
+.ev:first-child{border-top:0}
+.ev time{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.knd{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:1px 7px;background:#E7E1D4;color:var(--ink);white-space:nowrap}
+.ev.jira .knd{background:#F0D9CC;color:#8A3B1E}
+.ev.deploy .knd,.ev.pagina .knd{background:#D5E4DB;color:var(--green)}
+.ev.github .knd{background:#E4E2DC}
+.ek{font-family:var(--mono);font-size:12px;border:0;background:transparent;color:var(--green);cursor:pointer;padding:0;text-decoration:none}
+.et{min-width:0}
+.ew{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.ev.approx .et{color:var(--muted)}
+.hmore{margin:18px auto 0;display:flex}
+@media (max-width:800px){
+  .ev{grid-template-columns:48px 1fr}
+  .ew{grid-column:2}
+  body.hist main,body.home main{padding:24px 16px 60px}
+}

@@ -60,7 +60,7 @@ function renderTab(){
   if(S.tab==="jira"){
     tb.innerHTML=`${flowLine(o)}<div class="card"><h4>${o.k} · ${o.t}${o.orig?` · espelho de <a href="https://grupoge21.atlassian.net/browse/${o.orig}" target="_blank" rel="noopener">${o.orig}</a>`:""}</h4><p>${esc(o.d)||"Sem descrição."}</p>
     <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://grupoge21.atlassian.net/browse/${o.k}" target="_blank" rel="noopener">Abrir no Jira ↗</a><a class="btn ghost" href="https://grupoge21.atlassian.net/jira/software/c/projects/PI2/boards/351?selectedIssue=${o.k}" target="_blank" rel="noopener">Ver no board 351 ↗</a></div></div>
-    <dl class="locate"><dt>Épico</dt><dd>${o.ep&&BYK[o.ep]?`<a href="#" data-go="${o.ep}">${esc(BYK[o.ep].s)}</a>`:"—"}</dd><dt>Criado</dt><dd>${fmt(o.c)}/${o.c.slice(0,4)}</dd><dt>Sprint 7</dt><dd>${o.s7?"sim":"não"}</dd></dl>`;
+    <dl class="locate"><dt>Épico</dt><dd>${o.ep&&BYK[o.ep]?`<a href="#" data-go="${o.ep}">${esc(BYK[o.ep].s)}</a>`:"—"}</dd><dt>Criado</dt><dd>${fmt(o.c)}/${o.c.slice(0,4)}</dd><dt>Sprints</dt><dd>${sprintsOf(o).map(sprintLabel).join(", ")||"—"}</dd></dl>`;
   }
 }
 /* ---------- events ---------- */
@@ -76,15 +76,16 @@ document.addEventListener("click",e=>{
   if(t.dataset.k)return open(t.dataset.k);
   if(t.dataset.p){S.plat=t.dataset.p;S.view="mapa";S.ghOnly=false;return render()}
   if(t.dataset.st){S.off.has(t.dataset.st)?S.off.delete(t.dataset.st):S.off.add(t.dataset.st);return render()}
-  if(t.dataset.v){S.view=t.dataset.v;if(t.dataset.gh!==undefined)S.ghOnly=t.dataset.gh==="1";return render()}
+  if(t.dataset.v){S.view=t.dataset.v;if(t.dataset.gh!==undefined)S.ghOnly=t.dataset.gh==="1";history.replaceState(null,"","#"+S.view);return render()}
   if(t.dataset.s){sortD=sortK===t.dataset.s?-sortD:1;sortK=t.dataset.s;return renderLista()}
 });
 $("#scrim").onclick=close;
 $("#q").oninput=e=>{S.q=e.target.value;if(S.q&&S.view==="home")S.view="lista";
   if(S.q&&S.view==="mapa"){const l=D.filter(vis);if(l.length&&!l.some(o=>o.p===S.plat))S.plat=l[0].p}
   render()};
-$("#fS7").onchange=e=>{S.s7=e.target.checked;render()};
+$("#fSprint").onchange=e=>{S.sprint=e.target.value;render()};
 $("#fOpen").onchange=e=>{S.open=e.target.checked;render()};
+$("#fSys").onchange=e=>{S.sys=e.target.value;render()};
 $("#fWho").onchange=e=>{S.who=e.target.value;render()};
 document.addEventListener("keydown",e=>{
   if(e.target.matches("input,select")){if(e.key==="Escape")e.target.blur();return}
@@ -96,6 +97,15 @@ document.addEventListener("keydown",e=>{
   if(["1","2","3"].includes(e.key)){S.tab=STEPS[+e.key-1][0];open(S.sel)}
 });
 /* ---------- init ---------- */
-[...new Set(D.filter(o=>o.a).map(o=>o.a))].sort().forEach(a=>{const op=document.createElement("option");op.value=a;op.textContent=a;$("#fWho").appendChild(op)});
-$("#snap").innerHTML=`Retrato de <b>06/11/2026, 14h</b><br>Jira board 351 · GitHub ge21gt-repo`;
+const people=[...new Set([...D.filter(o=>o.a).map(o=>personName(o.a)),...H.map(e=>personName(e.who)).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"pt"));
+people.forEach(a=>{const op=document.createElement("option");op.value=a;op.textContent=a;$("#fWho").appendChild(op)});
+const sprintSel=$("#fSprint");
+sprintSel.innerHTML=`<option value="">Todas as sprints</option>`+((M.sprints&&M.sprints.length?M.sprints:[{name:"Quadro Sprint 7",state:"closed"},{name:"Quadro Sprint 8",state:"active"}]).map(s=>`<option value="${esc(s.name)}">${esc(sprintLabel(s.name))}${s.state==="active"?" · ativa":s.state==="closed"?" · fechada":""}</option>`).join(""));
+if([...sprintSel.options].some(o=>o.value===S.sprint))sprintSel.value=S.sprint;
+const sysSel=$("#fSys");
+Object.keys(PLAT).filter(p=>p!=="outros").forEach(p=>{const op=document.createElement("option");op.value=p;op.textContent=PLAT[p].n;sysSel.appendChild(op)});
+const bits=[M.jira?"Jira ao vivo":"Jira · retrato", M.github?"GitHub coletado":"GitHub ge21gt-repo"];
+$("#snap").innerHTML=`Retrato de <b>${esc(M.label||"06/11/2026, 14h")}</b><br>${bits.join(" · ")}`;
+const boot=(location.hash||"").replace("#","");
+if(["home","mapa","lista","hist"].includes(boot))S.view=boot;
 render();
