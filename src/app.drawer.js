@@ -136,8 +136,18 @@ document.addEventListener("keydown",e=>{
   if(["1","2","3"].includes(e.key)){S.tab=STEPS[+e.key-1][0];open(S.sel)}
 });
 /* ---------- init ---------- */
-const people=[...new Set([...D.filter(o=>o.a).map(o=>personName(o.a)),...H.map(e=>personName(e.who)).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"pt"));
-people.forEach(a=>{const op=document.createElement("option");op.value=a;op.textContent=a;$("#fWho").appendChild(op)});
+const allPeople=[...new Set([...D.filter(o=>o.a).map(o=>personName(o.a)),...H.map(e=>personName(e.who)).filter(Boolean)])].filter(Boolean);
+const currentPeople=[...new Set(D.filter(o=>o.a&&o.cat!=="done").map(o=>personName(o.a)).filter(a=>a&&!FORMER_TEAM.has(a)))].sort((a,b)=>a.localeCompare(b,"pt"));
+const historicPeople=allPeople.filter(a=>!currentPeople.includes(a)).sort((a,b)=>a.localeCompare(b,"pt"));
+const whoSel=$("#fWho");
+function addWho(parent,name){const op=document.createElement("option");op.value=name;op.textContent=name;parent.appendChild(op)}
+currentPeople.forEach(a=>addWho(whoSel,a));
+if(historicPeople.length){
+  const grp=document.createElement("optgroup");
+  grp.label="Histórico";
+  historicPeople.forEach(a=>addWho(grp,a));
+  whoSel.appendChild(grp);
+}
 const sprintSel=$("#fSprint");
 sprintSel.innerHTML=`<option value="">Todas as sprints</option>`+((M.sprints&&M.sprints.length?M.sprints:[{name:"Quadro Sprint 7",state:"closed"},{name:"Quadro Sprint 8",state:"active"}]).map(s=>`<option value="${esc(s.name)}">${esc(sprintLabel(s.name))}${sprintTag(s)}</option>`).join(""));
 if([...sprintSel.options].some(o=>o.value===S.sprint))sprintSel.value=S.sprint;

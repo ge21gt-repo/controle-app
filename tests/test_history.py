@@ -40,6 +40,16 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(lib.person("caua.dias"), "Cauã Dias")
         self.assertEqual(lib.person("joaoarturlb", "Joao Batista"), "João Artur de Ligorio Batista")
         self.assertEqual(lib.person("gabs21", "Gabriel Cicotoste"), "Gabriel Cicotoste")
+        self.assertEqual(lib.person("eduardo.souza"), "Eduardo Souza")
+        self.assertEqual(lib.person("Eduardo.souza"), "Eduardo Souza")
+        self.assertEqual(lib.person("davi couto"), "Davi Couto")
+        self.assertEqual(lib.person("Davi Couto"), "Davi Couto")
+
+    def test_former_team_and_areas(self):
+        self.assertIn("Davi Couto", lib.FORMER_TEAM)
+        self.assertNotIn("Eduardo Souza", lib.FORMER_TEAM)
+        self.assertEqual(lib.TEAM_AREAS["Eduardo Souza"], ("mapas3d", "certidao"))
+        self.assertNotIn("Davi Couto", lib.TEAM_AREAS)
 
     def test_redact_blocks_tokens(self):
         self.assertNotIn("ghp_", lib.redact("token ghp_" + "a" * 30 + " no meio"))
