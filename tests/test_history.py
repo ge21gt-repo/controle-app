@@ -150,5 +150,14 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(lib.day_week(kinds["deploy"]["t"])[0], "2026-11-12")
 
 
+    def test_embed_tolerates_missing_planilha(self):
+        import build
+        self.assertEqual(build.embed(os.path.join(os.path.dirname(__file__), "no-such-planilha.json"), '{"rows":[]}'), '{"rows":[]}')
+        with open(os.path.join(os.path.dirname(__file__), "..", "scripts", "collect.py"), encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertNotIn('dump("data/planilha_jira.json"', src)
+        self.assertNotIn("open(\"data/planilha_jira.json\", \"w\"", src)
+
+
 if __name__ == "__main__":
     unittest.main()

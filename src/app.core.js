@@ -16,7 +16,17 @@ const PLAT={
 const NOEMBED=["/geonetwork"];
 const D=window.DATA, CM=window.COMMITS, BYK=Object.fromEntries(D.map(o=>[o.k,o]));
 const H=(window.HISTORY&&window.HISTORY.events)||[];
-const S={view:"home",plat:"treinamento",q:"",sprint:M.activeSprint||"Quadro Sprint 8",open:true,who:"",sys:"",off:new Set(),sel:null,tab:"jira",env:{},ghOnly:false,hgrp:"dia",hkinds:new Set(["jira","github","deploy","pagina"]),hlim:12};
+const PLAN=window.PLANILHA||{rows:[]};
+const PLANBY={};
+(PLAN.rows||[]).forEach(r=>{const k=r.jira&&r.jira.key;if(k)PLANBY[k]=r});
+function planRow(k){return PLANBY[k]||null}
+function planDivergent(k){const r=planRow(k);return !!(r&&r.divergenceFlag==="divergente")}
+function planBadge(k){
+  const r=planRow(k);if(!r)return "";
+  const div=r.divergenceFlag==="divergente";
+  return `<button type="button" class="pbadge${div?" div":""}" data-plan="${esc(k)}">${div?"Divergente":"Planilha"}</button>`;
+}
+const S={view:"home",plat:"treinamento",q:"",sprint:M.activeSprint||"Quadro Sprint 8",open:true,who:"",sys:"",off:new Set(),sel:null,tab:"jira",env:{},ghOnly:false,planList:false,hgrp:"dia",hkinds:new Set(["jira","github","deploy","pagina"]),hlim:12};
 const STEPS=[["jira","Jira"],["gh","GitHub"],["plat","Plataforma"]];
 const ALIAS={"caua.dias":"Cauã Dias","caua-dias-ge":"Cauã Dias","ga0512":"Gabriel Cicotoste","gabs21":"Gabriel Cicotoste","gabriel cicotoste":"Gabriel Cicotoste","sandrolaudares":"Sandro Laudares","sandrolaudaresfapetec":"Sandro Laudares","sandro.laudares":"Sandro Laudares","sandro laudares":"Sandro Laudares","laudares26":"Sandro Laudares","laudares":"Sandro Laudares","andrefelipevsilva":"André Felipe Vale da Silva","andresilva":"André Felipe Vale da Silva","andre silva":"André Felipe Vale da Silva","andré silva":"André Felipe Vale da Silva","sandrofirminoge21":"Sandro Firmino","wagmiranda190-cell":"Wagner Miranda Alexandre","wagalexandre":"Wagner Miranda Alexandre","joaoarturlb":"João Artur de Ligorio Batista","joao batista":"João Artur de Ligorio Batista"};
 function personName(n){if(!n)return "";return ALIAS[String(n).trim().toLowerCase()]||n}
@@ -55,7 +65,7 @@ function dot(st){return `<span class="dot${st==="Impedido"?" imp":""}" style="ba
 function rowHTML(o){
   const late=o.due&&o.due<TODAY&&o.cat!=="done";
   const hi=/High/.test(o.pr);
-  return `<li class="row${S.sel===o.k?" sel":""}" data-k="${o.k}">${dot(o.st)}<div class="ti">${esc(o.s)}</div><span class="k">${o.k}</span>
+  return `<li class="row${S.sel===o.k?" sel":""}" data-k="${o.k}">${dot(o.st)}<div class="ti">${esc(o.s)}</div><span class="k">${o.k}${planBadge(o.k)}</span>
   <div class="mt"><span>${esc(o.st)}</span><span>${esc(o.a||"sem responsável")}</span>${o.t==="Subtarefa"?`<span class="tag sub">sub de ${o.par}</span>`:""}${o.subs.length?`<span class="tag sub">${o.subs.length} subtarefas</span>`:""}${o.gh?`<span class="tag gh">GitHub #${o.gh.num}</span>`:""}${hi?`<span class="tag hi">${o.pr}</span>`:""}${late?`<span class="tag late">venceu ${fmt(o.due)}</span>`:""}</div></li>`;
 }
 function renderPlats(){
@@ -89,7 +99,7 @@ function renderLista(){
   const key={k:o=>o.k,s:o=>o.s,st:o=>ORDER.indexOf(o.st),a:o=>o.a,p:o=>PLAT[o.p].n+o.scr,u:o=>o.u,gh:o=>o.gh?0:1}[sortK];
   l.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*sortD});
   const th=(k,t)=>`<th data-s="${k}">${t}${sortK===k?(sortD>0?" ↑":" ↓"):""}</th>`;
-  $("#main").innerHTML=`${emptySprint()}<table class="lst"><thead><tr>${th("k","Card")}${th("s","Título")}${th("st","Status")}${th("a","Responsável")}${th("p","Plataforma › tela")}${th("gh","GitHub")}${th("u","Atualizado")}</tr></thead><tbody>${l.map(o=>`<tr data-k="${o.k}"><td class="k">${o.k}</td><td>${esc(o.s)}</td><td><span class="st">${dot(o.st)}${o.st}</span></td><td>${esc(o.a||"—")}</td><td>${PLAT[o.p].n} › ${esc(o.scr)}</td><td>${o.gh?`#${o.gh.num}`:"—"}</td><td class="k">${fmt(o.u)}</td></tr>`).join("")}</tbody></table>`;
+  $("#main").innerHTML=`${emptySprint()}<table class="lst"><thead><tr>${th("k","Card")}${th("s","Título")}${th("st","Status")}${th("a","Responsável")}${th("p","Plataforma › tela")}${th("gh","GitHub")}${th("u","Atualizado")}</tr></thead><tbody>${l.map(o=>`<tr data-k="${o.k}"><td class="k">${o.k}${planBadge(o.k)}</td><td>${esc(o.s)}</td><td><span class="st">${dot(o.st)}${o.st}</span></td><td>${esc(o.a||"—")}</td><td>${PLAT[o.p].n} › ${esc(o.scr)}</td><td>${o.gh?`#${o.gh.num}`:"—"}</td><td class="k">${fmt(o.u)}</td></tr>`).join("")}</tbody></table>`;
 }
 function emptySprint(){
   if(!S.sprint||D.some(vis))return "";
@@ -97,10 +107,40 @@ function emptySprint(){
   if(!M.jira)return `<div class="banner"><b>${nome}</b> começa neste painel com a coleta diária. O retrato dos cards ainda é de 06/11/2026: escolha <b>Sprint 7</b> no seletor para ver aquele quadro. Assim que <code>JIRA_EMAIL</code> e <code>JIRA_TOKEN</code> estiverem nos segredos do GitHub Actions, a sprint ativa passa a vir do board 351.</div>`;
   return `<div class="banner">Nenhum card em <b>${nome}</b> com os filtros atuais.</div>`;
 }
+function renderPlanList(){
+  const q=norm(S.q);
+  const rows=(PLAN.rows||[]).filter(r=>r.divergenceFlag==="divergente"&&r.jira&&r.jira.key).filter(r=>{
+    if(!q)return true;
+    const s=r.sheet||{}, j=r.jira;
+    return norm([j.key,s.titulo,j.summary,j.status,j.assignee,s.modulo,s.status,r.divergenceReason].join(" ")).includes(q);
+  });
+  $("#count").textContent=rows.length+" divergentes";
+  const body=rows.map(r=>{
+    const s=r.sheet||{}, j=r.jira, live=BYK[j.key];
+    const st=live?live.st:(j.status||"");
+    const key=live?`<button type="button" class="ek" data-k="${j.key}">${j.key}</button>`:`<span class="k">${j.key}</span>`;
+    return `<tr><td class="k">${key}${planBadge(j.key)}</td><td>${esc(s.titulo||j.summary||"")}</td><td>${esc(s.statusEfetivo||s.status||"—")}</td><td class="hotcell">${esc(st||"—")}</td><td>${esc(r.divergenceReason||"")}</td></tr>`;
+  }).join("");
+  $("#main").innerHTML=`<section class="hhead">
+    <p class="hk">Planilha de Sprints SIMM 2026</p>
+    <h2>Divergentes Planilha × Jira.</h2>
+    <p class="hl">Linhas em que a situação da planilha não bate com o card. A lista não segue o filtro de sprint. O botão ao lado da chave abre o comparativo.</p>
+  </section>
+  ${rows.length?`<table class="lst plantab"><thead><tr><th>Card</th><th>Título na planilha</th><th>Status planilha</th><th>Status Jira</th><th>Motivo</th></tr></thead><tbody>${body}</tbody></table>`:`<p class="hint">Nenhuma divergência com o filtro atual.</p>`}`;
+}
 function render(){
   renderPlats();renderChips();
-  document.querySelectorAll("#viewSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
-  document.body.classList.toggle("home",S.view==="home");
-  document.body.classList.toggle("hist",S.view==="hist");
+  const planBtn=$("#fPlan");
+  if(planBtn){
+    const n=(PLAN.rows||[]).filter(r=>r.divergenceFlag==="divergente").length;
+    planBtn.hidden=!(PLAN.rows||[]).length;
+    const nEl=$("#fPlanN"); if(nEl)nEl.textContent=n;
+    planBtn.classList.toggle("on",!!S.planList);
+  }
+  document.querySelectorAll("#viewSeg button").forEach(b=>b.classList.toggle("on",!S.planList&&b.dataset.v===S.view));
+  document.body.classList.toggle("home",!S.planList&&S.view==="home");
+  document.body.classList.toggle("hist",!S.planList&&S.view==="hist");
+  document.body.classList.toggle("planlist",!!S.planList);
+  if(S.planList)return renderPlanList();
   S.view==="home"?renderHome():S.view==="mapa"?renderMapa():S.view==="hist"?renderHist():renderLista();
 }

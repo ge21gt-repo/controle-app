@@ -7,6 +7,9 @@ Segredos (nunca no repositório):
 Sem esses segredos o script termina com sucesso e só atualiza o que dá
 (páginas públicas e o histórico já gravado), para o workflow não ficar
 vermelho antes da configuração.
+
+data/planilha_jira.json não entra nesta coleta. A planilha Google não é
+lida da Actions; o arquivo é atualizado por fora e o build só o embute.
 """
 import os, subprocess, sys
 
@@ -24,6 +27,7 @@ def run(script):
 
 def main():
     os.chdir(lib.ROOT)
+    # Não gravar data/planilha_jira.json. A coleta não enxerga a planilha Google.
     if os.environ.get("JIRA_EMAIL") and os.environ.get("JIRA_TOKEN"):
         run("fetch_jira.py")
     else:

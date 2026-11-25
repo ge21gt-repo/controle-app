@@ -81,7 +81,7 @@ function evLine(e){
   const repo=e.repo?(e.repo.split("/")[1]||e.repo):"";
   const plat=e.plat&&PLAT[e.plat]?PLAT[e.plat].n:"";
   const ref=e.key&&BYK[e.key]
-    ?`<button class="ek" data-k="${e.key}">${e.key}</button>`
+    ?`<button class="ek" data-k="${e.key}">${e.key}</button>${planBadge(e.key)}`
     :(e.url?`<a class="ek" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.key||repo||"abrir")}</a>`:"");
   const where=[plat,repo].filter(Boolean).join(" · ");
   return `<li class="ev ${e.src}${e.approx?" approx":""}"><time>${hm(e.t)}</time><span class="knd ${e.kind}">${esc(e.kind==="pr"?"PR":e.kind==="pagina"?"página":e.kind)}</span>${ref}<span class="et">${esc(evText(e))}</span>${where?`<span class="ew">${esc(where)}</span>`:""}</li>`;
