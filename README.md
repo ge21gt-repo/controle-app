@@ -53,10 +53,16 @@ branch, publica o site. A conta do Actions precisa poder dar push na `main`.
 
 ## Sprints
 O nome deixa de ser fixo. `fetch_jira.py` lê `GET /rest/agile/1.0/board/351/sprint`.
+A sprint do painel é a que está `active` no Jira. Se nenhuma estiver ativa, vale a
+mais nova que ainda não fechou — inclusive `future`, que é como a Sprint 8 fica
+até alguém iniciar o quadro. As fechadas continuam no seletor.
 Enquanto o token do Jira não roda, o painel assume a Sprint 7 fechada em 24/11/2026
-e a Sprint 8 ativa desde 25/11/2026. Os cards do retrato de 06/11 seguem marcados
-como Sprint 7 (`s7`). A Sprint 8 aparece vazia até a primeira coleta — o aviso na
-página explica isso.
+e a Sprint 8 desde 25/11/2026. Os cards do retrato de 06/11 seguem marcados
+como Sprint 7 (`s7`).
+
+Um JWT ou token colado na descrição de um card é mascarado em `data/raw_*.json`
+(esses arquivos não entram no git) e também no texto que vai para `issues.json`.
+O build recusa `dist/index.html` se algum token escapar.
 
 ## Pontos de configuração
 - **Plataformas, telas e rotas**: `EPIC_PLAT`, `REPO` e `SCREENS` em `transform.py`; ambientes e repositórios em `PLAT` (`src/app.core.js`). A lista que a coleta percorre está em `scripts/lib.py` (`REPOS`, `PAGES`).

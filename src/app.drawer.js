@@ -100,7 +100,7 @@ document.addEventListener("keydown",e=>{
 const people=[...new Set([...D.filter(o=>o.a).map(o=>personName(o.a)),...H.map(e=>personName(e.who)).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"pt"));
 people.forEach(a=>{const op=document.createElement("option");op.value=a;op.textContent=a;$("#fWho").appendChild(op)});
 const sprintSel=$("#fSprint");
-sprintSel.innerHTML=`<option value="">Todas as sprints</option>`+((M.sprints&&M.sprints.length?M.sprints:[{name:"Quadro Sprint 7",state:"closed"},{name:"Quadro Sprint 8",state:"active"}]).map(s=>`<option value="${esc(s.name)}">${esc(sprintLabel(s.name))}${s.state==="active"?" · ativa":s.state==="closed"?" · fechada":""}</option>`).join(""));
+sprintSel.innerHTML=`<option value="">Todas as sprints</option>`+((M.sprints&&M.sprints.length?M.sprints:[{name:"Quadro Sprint 7",state:"closed"},{name:"Quadro Sprint 8",state:"active"}]).map(s=>`<option value="${esc(s.name)}">${esc(sprintLabel(s.name))}${sprintTag(s)}</option>`).join(""));
 if([...sprintSel.options].some(o=>o.value===S.sprint))sprintSel.value=S.sprint;
 const sysSel=$("#fSys");
 Object.keys(PLAT).filter(p=>p!=="outros").forEach(p=>{const op=document.createElement("option");op.value=p;op.textContent=PLAT[p].n;sysSel.appendChild(op)});

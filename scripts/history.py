@@ -247,13 +247,26 @@ def dedupe(events):
     return out
 
 
+def _sprint_rank(s):
+    return (s.get("id") or 0, s.get("start") or "", s.get("name") or "")
+
+
 def choose_sprints(raw):
+    """Sprint atual: a ativa, ou a mais nova que ainda não fechou.
+
+    O Jira deixa a próxima sprint como 'future' até alguém clicar em iniciar.
+    O painel trata essa sprint como a atual, para a Sprint 8 não sumir no dia
+    em que começa.
+    """
     if not raw:
         return FALLBACK_SPRINTS, "Quadro Sprint 8", False
     active = [s for s in raw if s.get("state") == "active"]
-    active.sort(key=lambda s: s.get("start") or "", reverse=True)
-    name = active[0]["name"] if active else (raw[-1].get("name") if raw else "Quadro Sprint 8")
-    return raw, name, True
+    if active:
+        chosen = max(active, key=_sprint_rank)
+    else:
+        open_ = [s for s in raw if s.get("state") != "closed"]
+        chosen = max(open_ or raw, key=_sprint_rank)
+    return raw, chosen.get("name") or "Quadro Sprint 8", True
 
 
 def merge(prev, fresh_jira, fresh_github, fresh_pages, github_repos_fetched):

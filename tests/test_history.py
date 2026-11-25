@@ -44,6 +44,34 @@ class HistoryTests(unittest.TestCase):
     def test_redact_blocks_tokens(self):
         self.assertNotIn("ghp_", lib.redact("token ghp_" + "a" * 30 + " no meio"))
         self.assertIn("[segredo]", lib.redact("token ghp_" + "a" * 30))
+        sample = "curl -H 'authorization: Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ1c3VhcmlvIn0.assinaturaexemplo'"
+        masked = lib.redact(sample, 420)
+        self.assertNotIn("eyJhbGci", masked)
+        self.assertIn("authorization", masked)
+        self.assertIn("[segredo]", masked)
+        self.assertEqual(lib.secret_rules("doc AKIAIOSFODNN7EXAMPLE publicada"), [])
+        self.assertEqual(lib.secret_rules("Bearer 123e4567-e89b-12d3-a456-426614174000"), [])
+        self.assertIn("aws_access_key", lib.secret_rules("AKIA" + "B" * 16))
+        self.assertIn("github", lib.secret_rules("ghp_" + "a" * 30))
+
+    def test_raw_dump_masks_and_public_dump_refuses(self):
+        import tempfile
+        token = "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ1c3VhcmlvIn0.assinaturaexemplo"
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = os.path.join(tmp, "raw_jira.json")
+            lib.dump(raw, {"description": "authorization: " + token})
+            with open(raw, encoding="utf-8") as fh:
+                stored = fh.read()
+            self.assertNotIn("eyJhbGci", stored)
+            self.assertIn("[segredo]", stored)
+            self.assertEqual(lib.secret_rules(stored), [])
+            public = os.path.join(tmp, "issues.json")
+            with self.assertRaises(SystemExit):
+                lib.dump(public, {"description": token})
+            self.assertFalse(os.path.exists(public))
+            lib.assert_public("página sem token", "dist/index.html")
+            with self.assertRaises(SystemExit):
+                lib.assert_public("html " + token, "dist/index.html")
 
     def test_changelog_becomes_events(self):
         issues = [issue("PI2-10", sprints=["Quadro Sprint 7"])]
@@ -85,6 +113,23 @@ class HistoryTests(unittest.TestCase):
         ])
         self.assertEqual(active, "Quadro Sprint 8")
         self.assertTrue(live)
+        _, future, live_future = history.choose_sprints([
+            {"id": 1, "name": "quadro Sprint 1", "state": "closed", "start": "2026-01-01"},
+            {"id": 7, "name": "Quadro Sprint 7", "state": "closed", "start": "2026-11-11"},
+            {"id": 8, "name": "Quadro Sprint 8", "state": "future", "start": "2026-11-25"},
+        ])
+        self.assertEqual(future, "Quadro Sprint 8")
+        self.assertTrue(live_future)
+        _, still_active, _ = history.choose_sprints([
+            {"id": 8, "name": "Quadro Sprint 8", "state": "active", "start": "2026-11-25"},
+            {"id": 9, "name": "Quadro Sprint 9", "state": "future", "start": "2026-12-09"},
+        ])
+        self.assertEqual(still_active, "Quadro Sprint 8")
+        _, newest, _ = history.choose_sprints([
+            {"id": 8, "name": "Quadro Sprint 8", "state": "future", "start": "2026-11-25"},
+            {"id": 9, "name": "Quadro Sprint 9", "state": "future", "start": "2026-12-09"},
+        ])
+        self.assertEqual(newest, "Quadro Sprint 9")
         events = [{"day": "2026-11-25", "sps": []}]
         history.windows(events, sprints)
         self.assertEqual(events[0]["sw"], ["Quadro Sprint 8"])

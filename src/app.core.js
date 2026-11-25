@@ -31,6 +31,12 @@ function sprintsOf(o){
   return [];
 }
 function sprintLabel(name){return (name||S.sprint||"todas as sprints").replace(/^Quadro /,"");}
+function sprintTag(s){
+  if(s.name===M.activeSprint)return s.state==="active"?" · ativa":" · atual";
+  if(s.state==="closed")return " · fechada";
+  if(s.state==="future")return " · próxima";
+  return "";
+}
 function vis(o){
   if(o.t==="Epic")return false;
   if(S.sprint&&!sprintsOf(o).includes(S.sprint))return false;
