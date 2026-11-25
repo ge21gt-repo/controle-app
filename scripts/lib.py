@@ -97,11 +97,18 @@ ALIASES = {
     "devin ai": "Devin AI",
 }
 
-SECRET = re.compile(
-    r"(ATATT3[A-Za-z0-9_\-]{8,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
-    r"|AKIA[0-9A-Z]{16}|x-access-token:[^\s\"']+|Bearer\s+[A-Za-z0-9._\-]{20,}"
-    r"|-----BEGIN [A-Z ]*PRIVATE KEY-----)"
+# JWT (eyJ…) ou token opaco longo depois de "Bearer". Um UUID não é credencial.
+_JWT = r"eyJ[A-Za-z0-9_-]{8,}(?:\.[A-Za-z0-9_-]{8,})+"
+SECRET_RULES = (
+    ("atlassian", re.compile(r"ATATT3[A-Za-z0-9_\-]{8,}")),
+    ("github", re.compile(r"ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}")),
+    # AKIAIOSFODNN7EXAMPLE é o exemplo da documentação da AWS, não uma chave.
+    ("aws_access_key", re.compile(r"AKIA(?!IOSFODNN7EXAMPLE)[0-9A-Z]{16}")),
+    ("x_access_token", re.compile(r"x-access-token:[^\s\"']+")),
+    ("bearer", re.compile(rf"Bearer\s+(?:{_JWT}|[A-Za-z0-9+/_]{{40,}}={{0,2}})")),
+    ("private_key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
 )
+SECRET = re.compile("|".join(f"(?:{rx.pattern})" for _, rx in SECRET_RULES))
 KEY_RE = re.compile(r"\b([A-Z][A-Z0-9]+-\d+)\b")
 SPRINT_FIELD_NAMES = {"sprint", "customfield_10020"}
 EPIC_FIELD_NAMES = {"epic link", "parent", "issue parent association"}
@@ -238,11 +245,37 @@ def request_json(url, headers, timeout=60, raw=False):
     raise SystemExit(f"falha de rede em {url.split('?')[0]}: {last}")
 
 
+def secret_rules(text):
+    return [name for name, rx in SECRET_RULES if rx.search(text or "")]
+
+
+def is_raw_dump(path):
+    """data/raw_*.json fica fora do git. O resto é publicado ou commitado."""
+    name = os.path.basename(path or "")
+    return name.startswith("raw_") and name.endswith(".json")
+
+
+def assert_public(text, where):
+    hits = secret_rules(text)
+    if hits:
+        raise SystemExit(f"token detectado em {where} ({', '.join(hits)})")
+
+
 def dump(path, obj):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
     raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
-    if SECRET.search(raw):
-        raise SystemExit(f"recusa a gravar {path}: o conteúdo parece ter um segredo")
+    hits = secret_rules(raw)
+    if hits:
+        if is_raw_dump(path):
+            raw = SECRET.sub("[segredo]", raw)
+            left = secret_rules(raw)
+            if left:
+                raise SystemExit(f"recusa a gravar {path}: o segredo continua depois da máscara ({', '.join(left)})")
+            print(f"aviso: {path} mascarou trecho ({', '.join(hits)}). Esse arquivo não entra no git.")
+        else:
+            raise SystemExit(f"recusa a gravar {path}: o conteúdo parece ter um segredo ({', '.join(hits)})")
     with open(path, "w", encoding="utf-8") as f:
         f.write(raw)
 

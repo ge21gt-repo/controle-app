@@ -1,5 +1,7 @@
 """Monta dist/index.html (arquivo único) a partir de src/ + data/."""
-import json, os, re
+import json, os, sys
+sys.path.insert(0, "scripts")
+import lib
 s = lambda p: open(p, encoding="utf-8").read()
 h = s("src/index.template.html").replace("/*CSS*/", s("src/style.css"))
 
@@ -20,7 +22,6 @@ h = h.replace("/*JS*/", "\n".join([
     s("src/app.core.js"), s("src/app.home.js"), s("src/app.history.js"), s("src/app.drawer.js"),
 ]))
 os.makedirs("dist", exist_ok=True)
+lib.assert_public(h, "dist/index.html")
 open("dist/index.html", "w", encoding="utf-8").write(h)
-if re.search(r"ATATT3[A-Za-z0-9_\-]{8,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}", h):
-    raise SystemExit("token detectado no build")
 print("dist/index.html", len(h), "bytes")
