@@ -1,4 +1,4 @@
-const ST=[["Tarefas pendentes","#CFC6B2"],["Em andamento","#C98A63"],["Em testes","#B4552D"],["Impedido","#16211B"],["Em aprovação","#9DB3A6"],["Em produção","#4F7F69"],["Aprovado pelo cliente","#2F5D4A"],["Concluído","#8A8072"]];
+const ST=[["Tarefas pendentes","#C4C4C4"],["Em andamento","#E6B000"],["Em testes","#F08020"],["Impedido","#1C1C1C"],["Em aprovação","#7A9E6A"],["Em produção","#57B33E"],["Aprovado pelo cliente","#2F6B3A"],["Concluído","#8A8A8A"]];
 const SC=Object.fromEntries(ST);
 const ORDER=ST.map(s=>s[0]);
 const M=window.META||{};
