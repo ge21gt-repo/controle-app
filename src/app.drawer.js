@@ -75,13 +75,23 @@ function renderTab(){
   }
   if(S.tab==="gh"){
     let h="";
-    if(o.gh){const g=o.gh;
-      h+=`<div class="card"><h4><span class="pill ${g.state}">${g.state==="open"?"aberta":"fechada"}</span> <a href="${g.url}" target="_blank" rel="noopener">ge21gt-repo/treinamento #${g.num}</a></h4><p style="color:var(--ink);margin-bottom:10px">${esc(g.title)}</p>
+    const direct=(o.gh&&o.gh.prs||[]).filter(p=>p.repo);
+    const linked=(o.gh&&o.gh.commits)||[];
+    if(direct.length||linked.length){
+      h+=`<div class="card"><h4>Pull requests e commits deste card</h4>
+      ${direct.length?`<ul class="cm">${direct.map(p=>`<li><code>${esc((p.repo||"").split("/").pop())} #${p.n}</code><a href="${p.url}" target="_blank" rel="noopener">${esc(p.t)}</a><span class="w">${p.merged?"merge "+fmt(p.merged):""}</span></li>`).join("")}</ul>`:`<p class="hint">Nenhum pull request com a chave. Os commits abaixo citam o card.</p>`}
+      ${linked.length?`<h4 style="margin-top:12px">Commits</h4><ul class="cm">${linked.map(c=>`<li><code><a href="${c.url}" target="_blank" rel="noopener">${esc(c.sha)}</a></code><span>${esc(c.m)}</span><span class="w">${esc((c.repo||"").split("/").pop())}</span></li>`).join("")}</ul>`:""}
+      </div>`;
+    }
+    if(o.gh && (o.gh.url||"").includes("/issues/")){const g=o.gh;
+      const repo=g.repo||"ge21gt-repo/treinamento";
+      const cites=(g.prs||[]).filter(p=>!p.repo);
+      h+=`<div class="card"><h4><span class="pill ${g.state}">${g.state==="open"?"aberta":"fechada"}</span> <a href="${g.url}" target="_blank" rel="noopener">${repo} #${g.num}</a></h4><p style="color:var(--ink);margin-bottom:10px">${esc(g.title)}</p>
       <dl class="ghis"><dt>Aberta por</dt><dd>${esc(g.user)}</dd><dt>Comentários</dt><dd>${g.comments}</dd><dt>Última atualização</dt><dd>${fmt(g.updated)}</dd>${g.closed?`<dt>Fechada em</dt><dd>${fmt(g.closed)}</dd>`:""}</dl>
-      ${g.prs.length?`<h4 style="margin-top:12px">Pull requests que citam esta issue</h4><ul class="cm">${g.prs.map(p=>`<li><code>#${p.n}</code><a href="${p.url}" target="_blank" rel="noopener">${esc(p.t)}</a><span class="w">${p.merged?"merge "+fmt(p.merged):""}</span></li>`).join("")}</ul>`:""}
+      ${cites.length?`<h4 style="margin-top:12px">Pull requests que citam esta issue</h4><ul class="cm">${cites.map(p=>`<li><code>#${p.n}</code><a href="${p.url}" target="_blank" rel="noopener">${esc(p.t)}</a><span class="w">${p.merged?"merge "+fmt(p.merged):""}</span></li>`).join("")}</ul>`:""}
       <div style="margin-top:12px;display:flex;gap:8px"><a class="btn" href="${g.url}" target="_blank" rel="noopener">Abrir issue ↗</a></div></div>`;
       if(o.cat!=="done"&&g.state==="closed")h+=`<div class="card warn"><p><b style="color:var(--ink)">Divergência:</b> a issue já está fechada no GitHub, mas o card segue em "${o.st}" no Jira.</p></div>`;
-    } else {
+    } else if(!direct.length && !linked.length){
       h+=`<div class="card warn"><h4>Sem vínculo direto no GitHub</h4><p>Este card não tem branch, commit ou PR ligado no Jira, e não achei issue correspondente no GitHub. Abaixo, os repositórios e commits recentes da plataforma <b>${P.n}</b>, para localizar o trabalho.</p></div>`;
     }
     P.repos.forEach(r=>{const c=CM[r]||[];
