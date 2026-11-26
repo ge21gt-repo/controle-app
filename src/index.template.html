@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Painel IDESP 2026 · Jira × GitHub × Plataforma</title>
+<title>Painel IDESP 2026 · Planilha × Jira × GitHub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>/*CSS*/</style>
@@ -15,14 +15,14 @@
     <div class="kick">Projeto IDESP 2026 · PI2</div>
     <h1>Onde está cada tarefa</h1>
   </div>
-  <div class="search"><input id="q" type="search" placeholder="Buscar card, título, pessoa…  ( / )" autocomplete="off"></div>
+  <div class="search"><input id="q" type="search" placeholder="Buscar linha, card, título, pessoa…  ( / )" autocomplete="off"></div>
   <div class="snap" id="snap"></div>
 </header>
 <div class="brandline" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="bar">
   <div class="seg" id="viewSeg">
     <button data-v="home" class="on">Início</button>
-    <button data-v="mapa">Mapa da plataforma</button>
+    <button data-v="plan">Planilha</button>
     <button data-v="lista">Lista</button>
     <button data-v="hist">Histórico</button>
   </div>
@@ -36,7 +36,6 @@
   <div class="count" id="count"></div>
 </div>
 <div class="layout">
-  <nav class="plats" id="plats"></nav>
   <main id="main"></main>
 </div>
 <aside class="drawer" id="drawer" aria-hidden="true">
@@ -48,12 +47,6 @@
   <div class="tbody" id="tbody"></div>
 </aside>
 <div class="scrim" id="scrim"></div>
-<div class="pmodal" id="planModal" hidden>
-  <div class="pbox" role="dialog" aria-modal="true" aria-labelledby="planTitle">
-    <button class="x" type="button" data-plan-close title="Fechar">×</button>
-    <div id="planBody"></div>
-  </div>
-</div>
 <script>/*DATA*/</script>
 <script>/*JS*/</script>
 </body>
