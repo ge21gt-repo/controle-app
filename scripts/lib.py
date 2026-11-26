@@ -109,7 +109,14 @@ SECRET_RULES = (
     ("private_key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
 )
 SECRET = re.compile("|".join(f"(?:{rx.pattern})" for _, rx in SECRET_RULES))
-KEY_RE = re.compile(r"\b([A-Z][A-Z0-9]+-\d+)\b")
+# Forma com separador: PI2-384, pi2-384, PI2_384, "pi2 252", e no meio de um
+# caminho (feature/20261119/PI2-384). O limite é letra/número, não \b, porque
+# "_" conta como palavra e esconderia PI2_384.
+_KEY_SEP = re.compile(r"(?<![A-Za-z0-9])([A-Za-z][A-Za-z0-9]{1,10})[ \t_-]+(\d{1,6})(?!\d)")
+# Forma colada (PI2384). Só vale com a lista de chaves conhecidas, e só se
+# um único corte projeto+número existir nessa lista.
+_KEY_GLUED = re.compile(r"(?<![A-Za-z0-9])([A-Za-z][A-Za-z0-9]{0,10}\d{2,8})(?![A-Za-z0-9])")
+KEY_RE = _KEY_SEP
 SPRINT_FIELD_NAMES = {"sprint", "customfield_10020"}
 EPIC_FIELD_NAMES = {"epic link", "parent", "issue parent association"}
 
@@ -140,9 +147,79 @@ def person(*names):
     return ""
 
 
-def first_key(text):
-    m = KEY_RE.search(text or "")
-    return m.group(1) if m else ""
+def _key_index(known):
+    """(PROJETO, número) -> chaves como estão nos cards. None se não houver lista."""
+    if known is None:
+        return None
+    index = {}
+    for raw in known:
+        m = re.fullmatch(r"([A-Za-z][A-Za-z0-9]+)-(\d+)", str(raw).strip())
+        if not m:
+            continue
+        index.setdefault((m.group(1).upper(), int(m.group(2))), []).append(str(raw).strip())
+    return index
+
+
+def _resolve_key(project, digits, index):
+    proj = project.upper()
+    try:
+        number = int(digits)
+    except ValueError:
+        return ""
+    if index is None:
+        return f"{proj}-{number}"
+    cands = index.get((proj, number), [])
+    if len(cands) == 1:
+        return cands[0]
+    exact = [k for k in cands if k.split("-", 1)[-1] == str(digits)]
+    if len(exact) == 1:
+        return exact[0]
+    return ""
+
+
+def find_keys(text, known=None):
+    """Chaves de Jira no texto, na grafia canônica dos cards.
+
+    Sem `known`, devolve a forma PROJETO-número (maiúsculas) e ignora a forma
+    colada. Com `known`, só devolve chave que existe nessa lista.
+    """
+    index = _key_index(known)
+    raw = text or ""
+    found, seen = [], set()
+    covered = []
+
+    def add(key):
+        if key and key not in seen:
+            seen.add(key)
+            found.append(key)
+
+    for m in _KEY_SEP.finditer(raw):
+        add(_resolve_key(m.group(1), m.group(2), index))
+        covered.append(m.span())
+    if index is not None:
+        prefixes = {proj for proj, _num in index}
+        for m in _KEY_GLUED.finditer(raw):
+            if any(a <= m.start() and m.end() <= b for a, b in covered):
+                continue
+            token = m.group(1).upper()
+            hits = []
+            for proj in prefixes:
+                if not token.startswith(proj):
+                    continue
+                rest = token[len(proj):]
+                if rest.isdigit():
+                    key = _resolve_key(proj, rest, index)
+                    if key:
+                        hits.append(key)
+            uniq = list(dict.fromkeys(hits))
+            if len(uniq) == 1:
+                add(uniq[0])
+    return found
+
+
+def first_key(text, known=None):
+    keys = find_keys(text, known)
+    return keys[0] if keys else ""
 
 
 def parse_dt(s):

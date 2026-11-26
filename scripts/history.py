@@ -7,6 +7,7 @@ import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lib
+import crosswalk
 
 FALLBACK_SPRINTS = [
     {"id": None, "name": "Quadro Sprint 7", "state": "closed", "start": "", "end": "2026-11-24", "goal": ""},
@@ -147,7 +148,34 @@ def annotate_cards(events, cards):
     return events
 
 
-def github_events(repos):
+def github_events(repos, known=None):
+    import re
+    pr_keys, sha_keys = {}, {}
+    for name, info in (repos or {}).items():
+        if info.get("error"):
+            continue
+        for p in info.get("prs") or []:
+            text = " ".join([p.get("title") or "", p.get("body") or "", p.get("head") or ""])
+            keys = lib.find_keys(text, known)
+            if not keys:
+                continue
+            pr_keys[(name, p.get("number"))] = keys
+            sha = (p.get("headSha") or "").lower()
+            if sha:
+                sha_keys[(name, sha[:7])] = keys
+
+    def commit_keys(name, commit):
+        text = " ".join([commit.get("message") or "", commit.get("branch") or ""])
+        keys = lib.find_keys(text, known)
+        sha = (commit.get("sha") or commit.get("shaFull") or "").lower()[:7]
+        if sha and (name, sha) in sha_keys:
+            keys = list(dict.fromkeys(keys + sha_keys[(name, sha)]))
+        msg = commit.get("message") or ""
+        m = re.search(r"pull request #(\d+)", msg, re.I) or re.search(r"\(#(\d+)\)", msg)
+        if m:
+            keys = list(dict.fromkeys(keys + pr_keys.get((name, int(m.group(1))), [])))
+        return keys[0] if keys else ""
+
     out = []
     for name, info in (repos or {}).items():
         if info.get("error"):
@@ -157,7 +185,7 @@ def github_events(repos):
             text = c.get("message") or ""
             item = event(
                 "github", "commit", c.get("date") or "", lib.person(c.get("login"), c.get("who")),
-                id=f"gh:commit:{name}:{c.get('sha')}", key=lib.first_key(text), sum=text, plat=plat,
+                id=f"gh:commit:{name}:{c.get('sha')}", key=commit_keys(name, c), sum=text, plat=plat,
                 repo=name, url=c.get("url") or "", detail=text,
             )
             if item:
@@ -165,7 +193,8 @@ def github_events(repos):
         for p in info.get("prs") or []:
             who = lib.person(p.get("user"))
             title = p.get("title") or ""
-            key = lib.first_key(title)
+            text = " ".join([title, p.get("body") or "", p.get("head") or ""])
+            key = lib.first_key(text, known)
             base = dict(key=key, sum=title, plat=plat, repo=name, url=p.get("url") or "", detail=title)
             opened = event("github", "pr", p.get("created") or "", who, id=f"gh:pr:{name}:{p.get('number')}:open", how="abriu", **base)
             if opened:
@@ -181,7 +210,7 @@ def github_events(repos):
         for i in info.get("issues") or []:
             who = lib.person(i.get("user"))
             title = i.get("title") or ""
-            base = dict(key=lib.first_key(title), sum=title, plat=plat, repo=name, url=i.get("url") or "", detail=title)
+            base = dict(key=lib.first_key(title, known), sum=title, plat=plat, repo=name, url=i.get("url") or "", detail=title)
             opened = event("github", "issue", i.get("created") or "", who, id=f"gh:issue:{name}:{i.get('number')}:open", how="abriu", **base)
             if opened:
                 out.append(opened)
@@ -322,7 +351,7 @@ def build(cards, raw_issues, sprints_raw, changelogs, comments, github_docs, pag
                                             "commits": [], "prs": [], "issues": [], "runs": [], "releases": []})
             for part in ("commits", "prs", "issues", "runs", "releases"):
                 base[part].extend(info.get(part) or [])
-    fresh_github = github_events(repos) if fetched is not None else None
+    fresh_github = github_events(repos, crosswalk.known_keys(cards)) if fetched is not None else None
     if fresh_github is not None:
         fresh_github = annotate_cards(fresh_github, cards)
     fresh_pages = page_events(page_changes) if page_changes is not None else None
@@ -349,6 +378,9 @@ def main():
     events, sprints, active, from_jira = build(
         cards, raw_issues, sprints_raw, changelogs, comments, github_docs, page_changes, prev.get("events") or [],
     )
+    events, cards = crosswalk.relink(cards, events)
+    events = annotate_cards(events, cards)
+    lib.dump("data/issues.json", cards)
     generated, label, today = lib.now_label()
     # O retrato de 06/11 continua datado assim enquanto o Jira não for recolhido.
     if not from_jira and not any(e.get("src") == "github" for e in events):

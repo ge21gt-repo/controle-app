@@ -114,6 +114,9 @@ def pulls_of(repo):
             "closed": p.get("closed_at") or "",
             "url": p.get("html_url") or "",
             "base": ((p.get("base") or {}).get("ref")) or "",
+            "head": ((p.get("head") or {}).get("ref")) or "",
+            "headSha": ((p.get("head") or {}).get("sha")) or "",
+            "body": lib.redact(p.get("body") or "", 400),
         })
     return out
 

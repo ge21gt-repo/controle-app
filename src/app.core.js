@@ -62,11 +62,19 @@ function flow(list,cls){
   return `<div class="${cls}">`+ORDER.filter(s=>c[s]).map(s=>`<i style="width:${c[s]/n*100}%;background:${SC[s]}" title="${s}: ${c[s]}"></i>`).join("")+"</div>";
 }
 function dot(st){return `<span class="dot${st==="Impedido"?" imp":""}" style="background:${SC[st]||"#999"}"></span>`}
+function ghNums(o){
+  const g=o.gh; if(!g) return "—";
+  const direct=(g.prs||[]).filter(p=>p.repo);
+  const nums=direct.length?direct.map(p=>p.n):(g.num!=null?[g.num]:[]);
+  if(!nums.length) return "—";
+  const shown=nums.slice(0,4).map(n=>"#"+n).join(" · ");
+  return nums.length>4?shown+" · +"+(nums.length-4):shown;
+}
 function rowHTML(o){
   const late=o.due&&o.due<TODAY&&o.cat!=="done";
   const hi=/High/.test(o.pr);
   return `<li class="row${S.sel===o.k?" sel":""}" data-k="${o.k}">${dot(o.st)}<div class="ti">${esc(o.s)}</div><span class="k">${o.k}${planBadge(o.k)}</span>
-  <div class="mt"><span>${esc(o.st)}</span><span>${esc(o.a||"sem responsável")}</span>${o.t==="Subtarefa"?`<span class="tag sub">sub de ${o.par}</span>`:""}${o.subs.length?`<span class="tag sub">${o.subs.length} subtarefas</span>`:""}${o.gh?`<span class="tag gh">GitHub #${o.gh.num}</span>`:""}${hi?`<span class="tag hi">${o.pr}</span>`:""}${late?`<span class="tag late">venceu ${fmt(o.due)}</span>`:""}</div></li>`;
+  <div class="mt"><span>${esc(o.st)}</span><span>${esc(o.a||"sem responsável")}</span>${o.t==="Subtarefa"?`<span class="tag sub">sub de ${o.par}</span>`:""}${o.subs.length?`<span class="tag sub">${o.subs.length} subtarefas</span>`:""}${o.gh?`<span class="tag gh">GitHub ${ghNums(o)}</span>`:""}${hi?`<span class="tag hi">${o.pr}</span>`:""}${late?`<span class="tag late">venceu ${fmt(o.due)}</span>`:""}</div></li>`;
 }
 function renderPlats(){
   const all=D.filter(vis);
@@ -99,7 +107,7 @@ function renderLista(){
   const key={k:o=>o.k,s:o=>o.s,st:o=>ORDER.indexOf(o.st),a:o=>o.a,p:o=>PLAT[o.p].n+o.scr,u:o=>o.u,gh:o=>o.gh?0:1}[sortK];
   l.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*sortD});
   const th=(k,t)=>`<th data-s="${k}">${t}${sortK===k?(sortD>0?" ↑":" ↓"):""}</th>`;
-  $("#main").innerHTML=`${emptySprint()}<table class="lst"><thead><tr>${th("k","Card")}${th("s","Título")}${th("st","Status")}${th("a","Responsável")}${th("p","Plataforma › tela")}${th("gh","GitHub")}${th("u","Atualizado")}</tr></thead><tbody>${l.map(o=>`<tr data-k="${o.k}"><td class="k">${o.k}${planBadge(o.k)}</td><td>${esc(o.s)}</td><td><span class="st">${dot(o.st)}${o.st}</span></td><td>${esc(o.a||"—")}</td><td>${PLAT[o.p].n} › ${esc(o.scr)}</td><td>${o.gh?`#${o.gh.num}`:"—"}</td><td class="k">${fmt(o.u)}</td></tr>`).join("")}</tbody></table>`;
+  $("#main").innerHTML=`${emptySprint()}<table class="lst"><thead><tr>${th("k","Card")}${th("s","Título")}${th("st","Status")}${th("a","Responsável")}${th("p","Plataforma › tela")}${th("gh","GitHub")}${th("u","Atualizado")}</tr></thead><tbody>${l.map(o=>`<tr data-k="${o.k}"><td class="k">${o.k}${planBadge(o.k)}</td><td>${esc(o.s)}</td><td><span class="st">${dot(o.st)}${o.st}</span></td><td>${esc(o.a||"—")}</td><td>${PLAT[o.p].n} › ${esc(o.scr)}</td><td>${ghNums(o)}</td><td class="k">${fmt(o.u)}</td></tr>`).join("")}</tbody></table>`;
 }
 function emptySprint(){
   if(!S.sprint||D.some(vis))return "";
