@@ -1,16 +1,16 @@
 # controle-app — Painel IDESP 2026
 
 Painel de acompanhamento do **Projeto IDESP 2026 (PI2)**, board Jira 351 "Sistemas IDE SP (por Epic)".
-Cruza cada card do Jira com o **GitHub** (issues, PRs, commits) e com a **tela da plataforma** onde
-a tarefa acontece (Treinamento, Certidões, SIMM, Portal IDESP, Visualizador 3D, Atendimento, Infra).
+Cruza a **planilha de sprints** com o card do **Jira** e com o **GitHub** (issues, PRs, commits).
+O fluxo do painel é Planilha → Jira → GitHub.
 
 O resultado é um **único HTML estático** (`dist/index.html`), sem backend e sem credenciais embutidas.
 A visão **Histórico** mostra o que cada pessoa mudou, por dia, por semana e por sprint.
 
 ## Estrutura
 ```
-src/        template HTML, CSS e JS (Início, Mapa, Lista, Histórico, drawer)
-data/       issues.json, commits.json, history.json, meta.json, pages.json, snapshots/
+src/        template HTML, CSS e JS (Início, Planilha, Lista, Histórico, drawer)
+data/       issues.json, commits.json, history.json, meta.json, pages.json, planilha_jira.json, snapshots/
 scripts/    fetch_jira.py · fetch_github.py · probe_pages.py · transform.py · history.py · collect.py · build.py
 dist/       index.html gerado (o que vai para o Amplify)
 ```
@@ -25,6 +25,10 @@ Os arquivos `data/raw_*.json` ficam fora do git. O histórico (`data/history.jso
 o retrato (`data/meta.json`, `data/issues.json`, `data/commits.json`) e um snapshot
 por dia (`data/snapshots/AAAA-MM-DD.json`) entram no repositório: é assim que o
 painel estático lembra o que aconteceu.
+
+`data/planilha_jira.json` não entra na coleta: a Actions não lê a planilha Google.
+O arquivo é atualizado por fora e o `build.py` só o embute. Se ele faltar, o painel
+segue com a lista vazia.
 
 `collect.py` segue em frente se algum segredo faltar. Sem o Jira, os cards continuam
 no último retrato. Sem o GitHub, a atividade de código já gravada é preservada.
@@ -65,9 +69,9 @@ Um JWT ou token colado na descrição de um card é mascarado em `data/raw_*.jso
 O build recusa `dist/index.html` se algum token escapar.
 
 ## Pontos de configuração
-- **Plataformas, telas e rotas**: `EPIC_PLAT`, `REPO` e `SCREENS` em `transform.py`; ambientes e repositórios em `PLAT` (`src/app.core.js`). A lista que a coleta percorre está em `scripts/lib.py` (`REPOS`, `PAGES`).
+- **Módulos e repositórios**: `EPIC_PLAT`, `REPO` e `SCREENS` em `transform.py`; nomes e repositórios em `PLAT` (`src/app.core.js`). Servem ao histórico e ao fallback do GitHub. A lista que a coleta percorre está em `scripts/lib.py` (`REPOS`, `PAGES`). A planilha em si fica em `data/planilha_jira.json`; o link de cada linha usa a planilha `1T87r0XXk4y1YopCfvu9XbN6LWh2o5uXpSu3G52pGc7M`, aba `gid=1884460795`.
 - **Mesma pessoa no Jira e no GitHub**: dicionário `ALIASES` em `scripts/lib.py` (e o espelho curto no JS).
-- O vínculo Jira → GitHub por título (`Issue NN` ↔ issue do `ge21gt-repo/treinamento`) continua. Commits e PRs que citam uma chave `PI2-123` também entram no histórico do card.
+- O vínculo Jira → GitHub usa a chave no título, no corpo, no branch e na mensagem do commit (`PI2-384`, `pi2 252`, `feature/20261119/PI2-384`). O commit da ponta do PR herda a mesma chave. A planilha liga cada linha ao card pela chave em `planilha_jira.json`.
 
 ## Publicação
 **Deploy contínuo:** app Amplify `controle-app` (appId `d3a8kzepqh509p`, conta 111292427077, us-east-1),
