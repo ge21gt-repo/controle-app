@@ -54,7 +54,7 @@ function vis(o){
   if(S.open&&o.cat==="done")return false;
   if(S.who&&personName(o.a)!==S.who)return false;
   if(S.off.has(o.st))return false;
-  if(S.ghOnly&&!o.gh)return false;
+  if(S.ghOnly&&!hasGh(o))return false;
   if(S.divOnly&&!planDivergent(o.k))return false;
   if(S.q){const q=norm(S.q);if(!norm(o.k+" "+o.s+" "+o.a+" "+(o.orig||"")+" "+o.scr).includes(q))return false}
   return true;
@@ -64,19 +64,24 @@ function flow(list,cls){
   return `<div class="${cls}">`+ORDER.filter(s=>c[s]).map(s=>`<i style="width:${c[s]/n*100}%;background:${SC[s]}" title="${s}: ${c[s]}"></i>`).join("")+"</div>";
 }
 function dot(st){return `<span class="dot${st==="Impedido"?" imp":""}" style="background:${SC[st]||"#999"}"></span>`}
-function ghNums(o){
-  const g=o.gh; if(!g) return "—";
+function ghRefs(o){
+  const g=o&&o.gh; if(!g) return [];
   const direct=(g.prs||[]).filter(p=>p.repo);
-  const nums=direct.length?direct.map(p=>p.n):(g.num!=null?[g.num]:[]);
-  if(!nums.length) return "—";
-  const shown=nums.slice(0,4).map(n=>"#"+n).join(" · ");
-  return nums.length>4?shown+" · +"+(nums.length-4):shown;
+  if(direct.length) return direct.map(p=>"#"+p.n);
+  if(g.num!=null) return ["#"+g.num];
+  return (g.commits||[]).map(c=>c.sha).filter(Boolean);
+}
+function hasGh(o){return ghRefs(o).length>0}
+function ghNums(o){
+  const refs=ghRefs(o); if(!refs.length) return "—";
+  const shown=refs.slice(0,4).join(" · ");
+  return refs.length>4?shown+" · +"+(refs.length-4):shown;
 }
 function rowHTML(o){
   const late=o.due&&o.due<TODAY&&o.cat!=="done";
   const hi=/High/.test(o.pr);
   return `<li class="row${S.sel===o.k?" sel":""}" data-k="${o.k}">${dot(o.st)}<div class="ti">${esc(o.s)}</div><span class="k">${o.k}${planBadge(o.k)}</span>
-  <div class="mt"><span>${esc(o.st)}</span><span>${esc(o.a||"sem responsável")}</span>${o.t==="Subtarefa"?`<span class="tag sub">sub de ${o.par}</span>`:""}${o.subs.length?`<span class="tag sub">${o.subs.length} subtarefas</span>`:""}${o.gh?`<span class="tag gh">GitHub ${ghNums(o)}</span>`:""}${hi?`<span class="tag hi">${o.pr}</span>`:""}${late?`<span class="tag late">venceu ${fmt(o.due)}</span>`:""}</div></li>`;
+  <div class="mt"><span>${esc(o.st)}</span><span>${esc(o.a||"sem responsável")}</span>${o.t==="Subtarefa"?`<span class="tag sub">sub de ${o.par}</span>`:""}${o.subs.length?`<span class="tag sub">${o.subs.length} subtarefas</span>`:""}${hasGh(o)?`<span class="tag gh">GitHub ${ghNums(o)}</span>`:""}${hi?`<span class="tag hi">${o.pr}</span>`:""}${late?`<span class="tag late">venceu ${fmt(o.due)}</span>`:""}</div></li>`;
 }
 function renderChips(){
   const base=D.filter(o=>{const f=S.off;S.off=new Set();const r=vis(o);S.off=f;return r});
@@ -94,7 +99,7 @@ function planRows(){
     if(S.open&&live&&live.cat==="done")return false;
     if(live&&S.off.has(live.st))return false;
     if(S.sprint&&live&&!sprintsOf(live).includes(S.sprint))return false;
-    if(S.ghOnly&&!(live&&live.gh))return false;
+    if(S.ghOnly&&!(live&&hasGh(live)))return false;
     if(q){
       const blob=norm([s.linha,s.modulo,s.titulo,s.prioridade,s.categoria,s.status,s.statusEfetivo,r.situacao,r.divergenceFlag,r.divergenceReason,j.key,j.summary,j.status,j.assignee,j.epic,live&&live.s,live&&live.a,live&&live.st].join(" "));
       if(!blob.includes(q))return false;

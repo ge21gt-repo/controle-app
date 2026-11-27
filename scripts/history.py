@@ -378,7 +378,7 @@ def main():
     events, sprints, active, from_jira = build(
         cards, raw_issues, sprints_raw, changelogs, comments, github_docs, page_changes, prev.get("events") or [],
     )
-    events, cards = crosswalk.relink(cards, events)
+    cards, events = crosswalk.relink(cards, events)
     events = annotate_cards(events, cards)
     # Proteção: nenhum evento sem "src" pode derrubar a coleta diária.
     events = [e for e in events if isinstance(e, dict)]

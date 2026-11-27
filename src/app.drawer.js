@@ -17,7 +17,7 @@ function open(k,tab){
   const ds=$("#dsubs");
   if(fam.length){ds.classList.add("on");ds.innerHTML=`<h4>Tarefa e subtarefas</h4><div class="subl">${fam.map((x,i)=>`<button class="subb${x.k===o.k?" cur":""}" data-go="${x.k}">${dot(x.st)}<span>${i?"":"◆ "}${x.k} · ${esc(x.s)}</span></button>`).join("")}</div>`}
   else{ds.classList.remove("on");ds.innerHTML=""}
-  $("#tabs").innerHTML=STEPS.map(([t,n],i)=>`${i?'<span class="tarr">→</span>':""}<button data-t="${t}" class="${S.tab===t?"on":""}"><span class="tn">${i+1}</span>${n}${t==="gh"&&o.gh?`<span class="n">#${o.gh.num}</span>`:""}</button>`).join("");
+  $("#tabs").innerHTML=STEPS.map(([t,n],i)=>`${i?'<span class="tarr">→</span>':""}<button data-t="${t}" class="${S.tab===t?"on":""}"><span class="tn">${i+1}</span>${n}${t==="gh"&&hasGh(o)?`<span class="n">${ghNums(o).split(" · ")[0]}</span>`:""}</button>`).join("");
   renderTab();
   $("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");
 }
