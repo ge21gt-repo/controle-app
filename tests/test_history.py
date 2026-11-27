@@ -3,6 +3,7 @@ import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import history
 import lib
+import crosswalk
 
 
 def issue(key, summary="Um card", status="Em testes", assignee="caua.dias", created="2026-11-01T10:00:00.000-0300", sprints=None):
@@ -149,6 +150,18 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(kinds["deploy"]["env"], "hom")
         self.assertEqual(lib.day_week(kinds["deploy"]["t"])[0], "2026-11-12")
 
+
+    def test_relink_keeps_cards_out_of_the_history(self):
+        """relink devolve (cards, events). A coleta precisa gravar nessa ordem."""
+        cards = [{"k": "PI2-1", "s": "um card", "t": "Tarefa", "gh": None}]
+        events = [{"id": "jira:PI2-1:comment:1", "src": "jira", "kind": "comment", "key": "PI2-1", "sum": "ok", "detail": ""}]
+        out_cards, out_events = crosswalk.relink(cards, events)
+        self.assertEqual(out_cards[0]["k"], "PI2-1")
+        self.assertEqual(out_events[0]["id"], "jira:PI2-1:comment:1")
+        with open(os.path.join(os.path.dirname(__file__), "..", "scripts", "history.py"), encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertIn("cards, events = crosswalk.relink(cards, events)", src)
+        self.assertNotIn("events, cards = crosswalk.relink", src)
 
     def test_embed_tolerates_missing_planilha(self):
         import build
