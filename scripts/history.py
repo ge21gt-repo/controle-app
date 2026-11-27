@@ -380,6 +380,13 @@ def main():
     )
     events, cards = crosswalk.relink(cards, events)
     events = annotate_cards(events, cards)
+    # Proteção: nenhum evento sem "src" pode derrubar a coleta diária.
+    events = [e for e in events if isinstance(e, dict)]
+    sem_src = [e for e in events if not e.get("src")]
+    for e in sem_src:
+        e["src"] = "github" if e.get("repo") else "jira"
+    if sem_src:
+        print("eventos sem src corrigidos:", len(sem_src), file=sys.stderr)
     lib.dump("data/issues.json", cards)
     generated, label, today = lib.now_label()
     # O retrato de 06/11 continua datado assim enquanto o Jira não for recolhido.
@@ -407,9 +414,9 @@ def main():
         "missingRepos": missing,
         "counts": {
             "events": len(events),
-            "jira": sum(1 for e in events if e["src"] == "jira"),
-            "github": sum(1 for e in events if e["src"] == "github"),
-            "deploy": sum(1 for e in events if e["src"] in ("deploy", "pagina")),
+            "jira": sum(1 for e in events if e.get("src") == "jira"),
+            "github": sum(1 for e in events if e.get("src") == "github"),
+            "deploy": sum(1 for e in events if e.get("src") in ("deploy", "pagina")),
         },
     }
     if not from_jira:
