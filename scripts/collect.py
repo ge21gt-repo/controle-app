@@ -45,6 +45,7 @@ def main():
     proc = subprocess.run([sys.executable, os.path.join(HERE, "history.py"), *extras], cwd=lib.ROOT)
     if proc.returncode != 0:
         raise SystemExit(f"history.py terminou com código {proc.returncode}")
+    run("heranca.py")
     return 0
 
 

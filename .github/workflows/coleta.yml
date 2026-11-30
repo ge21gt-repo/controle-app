@@ -42,7 +42,7 @@ jobs:
           git config user.name "painel-idesp"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # planilha_jira.json fica de fora: é atualizado fora da Actions.
-          git add data/history.json data/meta.json data/commits.json data/issues.json data/pages.json data/snapshots
+          git add data/history.json data/meta.json data/commits.json data/issues.json data/pages.json data/heranca.json data/snapshots
           if git diff --cached --quiet; then
             echo "nada mudou desde a última coleta"
             exit 0

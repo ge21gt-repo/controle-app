@@ -27,7 +27,8 @@ function planBadge(k){
   const div=r.divergenceFlag==="divergente";
   return `<button type="button" class="pbadge${div?" div":""}" data-plan="${esc(k)}">${div?"Divergente":"Planilha"}</button>`;
 }
-const S={view:"home",q:"",sprint:M.activeSprint||"Quadro Sprint 8",open:true,who:"",sys:"",off:new Set(),sel:null,tab:"plan",ghOnly:false,divOnly:false,hgrp:"dia",hkinds:new Set(["jira","github","deploy","pagina"]),hlim:12};
+const S={view:"home",q:"",sprint:M.activeSprint||"Quadro Sprint 8",open:true,who:"",sys:"",off:new Set(),sel:null,tab:"plan",ghOnly:false,divOnly:false,hgrp:"dia",hkinds:new Set(["jira","github","deploy","pagina"]),hlim:12,herWho:"",herSt:"",herSort:"days",herDir:-1};
+const HER=window.HERANCA||{cards:[],missing:true};
 const STEPS=[["plan","Planilha"],["jira","Jira"],["gh","GitHub"]];
 const ALIAS={"caua.dias":"Cauã Dias","caua-dias-ge":"Cauã Dias","ga0512":"Gabriel Cicotoste","gabs21":"Gabriel Cicotoste","gabriel cicotoste":"Gabriel Cicotoste","sandrolaudares":"Sandro Laudares","sandrolaudaresfapetec":"Sandro Laudares","sandro.laudares":"Sandro Laudares","sandro laudares":"Sandro Laudares","laudares26":"Sandro Laudares","laudares":"Sandro Laudares","andrefelipevsilva":"André Felipe Vale da Silva","andresilva":"André Felipe Vale da Silva","andre silva":"André Felipe Vale da Silva","andré silva":"André Felipe Vale da Silva","sandrofirminoge21":"Sandro Firmino","wagmiranda190-cell":"Wagner Miranda Alexandre","wagalexandre":"Wagner Miranda Alexandre","joaoarturlb":"João Artur de Ligorio Batista","joao batista":"João Artur de Ligorio Batista"};
 function personName(n){if(!n)return "";return ALIAS[String(n).trim().toLowerCase()]||n}
@@ -154,5 +155,6 @@ function render(){
   document.body.classList.toggle("home",S.view==="home");
   document.body.classList.toggle("hist",S.view==="hist");
   document.body.classList.toggle("plan",S.view==="plan");
-  S.view==="home"?renderHome():S.view==="plan"?renderPlan():S.view==="hist"?renderHist():renderLista();
+  document.body.classList.toggle("herda",S.view==="herda");
+  S.view==="home"?renderHome():S.view==="plan"?renderPlan():S.view==="hist"?renderHist():S.view==="herda"?renderHeranca():renderLista();
 }
