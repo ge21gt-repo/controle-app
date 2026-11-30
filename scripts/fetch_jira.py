@@ -1,5 +1,7 @@
 """Baixa sprints, cards, changelog e comentários do board 351 (PI2).
 
+Só leitura: nenhum card é alterado.
+
 Uso: JIRA_EMAIL=... JIRA_TOKEN=... python scripts/fetch_jira.py
 Gera (todos fora do git):
   data/raw_jira.json            cards
@@ -7,7 +9,7 @@ Gera (todos fora do git):
   data/raw_jira_changelog.json  só os campos que o histórico usa
   data/raw_jira_comments.json   trechos curtos de comentário
 """
-import base64, os, sys, urllib.parse
+import base64, os, re, sys, urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -120,7 +122,7 @@ def comments(key):
         data = get(f"/rest/api/3/issue/{urllib.parse.quote(key)}/comment?startAt={start}&maxResults=100")
         vals = (data or {}).get("comments") or []
         for c in vals:
-            text = lib.redact(lib.adf_text(c.get("body")), 180)
+            text = lib.redact(lib.adf_text(c.get("body")), 400)
             if not text:
                 continue
             who = ((c.get("author") or {}).get("displayName")) or ""
@@ -131,11 +133,34 @@ def comments(key):
             return out
 
 
+def discover_justificativa():
+    """Campos cujo nome parece justificativa ou motivo. Uma chamada, sem gravar no card."""
+    try:
+        fields = get("/rest/api/3/field") or []
+    except SystemExit as exc:
+        print("campos de justificativa indisponíveis:", exc)
+        return []
+    if not isinstance(fields, list):
+        return []
+    found = []
+    for field in fields:
+        name = field.get("name") or ""
+        if re.search(r"justific|motivo", name, re.I) and field.get("id"):
+            found.append({"id": field["id"], "name": name})
+    return found
+
+
 def main():
     if not EMAIL or not TOKEN:
         print("JIRA_EMAIL e JIRA_TOKEN ausentes — coleta do Jira ignorada")
         return 0
     os.chdir(lib.ROOT)
+    global FIELDS
+    just_fields = discover_justificativa()
+    if just_fields:
+        FIELDS = FIELDS + "," + ",".join(f["id"] for f in just_fields)
+        lib.dump("data/raw_justificativa_fields.json", just_fields)
+        print("campos de justificativa", ", ".join(f["name"] for f in just_fields))
     sps = [slim_sprint(s) for s in sprints()]
     issues = search("project = PI2 ORDER BY key ASC")
     attach_sprints(issues, sps)

@@ -140,5 +140,5 @@ Object.keys(PLAT).filter(p=>p!=="outros").forEach(p=>{const op=document.createEl
 const when=M.label?`<span class="snapsub">Atualizado em ${esc(M.label)}</span>`:"";
 $("#snap").innerHTML=`<span class="snapmain">Retrato dinâmico Planilha - JIRA - Github: muda diariamente as 8h</span>${when}`;
 const boot=(location.hash||"").replace("#","");
-if(["home","plan","lista","hist"].includes(boot))S.view=boot;
+if(["home","plan","lista","hist","herda"].includes(boot))S.view=boot;
 render();

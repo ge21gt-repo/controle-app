@@ -6,12 +6,13 @@ O fluxo do painel é Planilha → Jira → GitHub.
 
 O resultado é um **único HTML estático** (`dist/index.html`), sem backend e sem credenciais embutidas.
 A visão **Histórico** mostra o que cada pessoa mudou, por dia, por semana e por sprint.
+A visão **Herdados** lista os cards da sprint atual que já estavam em sprints anteriores, com o responsável de cada uma e a justificativa registrada.
 
 ## Estrutura
 ```
-src/        template HTML, CSS e JS (Início, Planilha, Lista, Histórico, drawer)
-data/       issues.json, commits.json, history.json, meta.json, pages.json, planilha_jira.json, snapshots/
-scripts/    fetch_jira.py · fetch_github.py · probe_pages.py · transform.py · history.py · collect.py · build.py
+src/        template HTML, CSS e JS (Início, Planilha, Lista, Histórico, Herdados, drawer)
+data/       issues.json, commits.json, history.json, meta.json, pages.json, planilha_jira.json, heranca.json, snapshots/
+scripts/    fetch_jira.py · fetch_github.py · probe_pages.py · transform.py · history.py · heranca.py · collect.py · build.py
 dist/       index.html gerado (o que vai para o Amplify)
 ```
 
@@ -29,6 +30,9 @@ painel estático lembra o que aconteceu.
 `data/planilha_jira.json` não entra na coleta: a Actions não lê a planilha Google.
 O arquivo é atualizado por fora e o `build.py` só o embute. Se ele faltar, o painel
 segue com a lista vazia.
+
+`data/heranca.json` sai da coleta, a partir do changelog e das datas das sprints.
+Se o arquivo ainda não existe, a tela Herdados avisa e o restante do painel segue.
 
 `collect.py` segue em frente se algum segredo faltar. Sem o Jira, os cards continuam
 no último retrato. Sem o GitHub, a atividade de código já gravada é preservada.

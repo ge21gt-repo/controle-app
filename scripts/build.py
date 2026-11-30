@@ -21,9 +21,10 @@ def main():
         "window.HISTORY=" + embed("data/history.json", '{"events":[]}') + ";",
         "window.META=" + embed("data/meta.json", "{}") + ";",
         "window.PLANILHA=" + embed("data/planilha_jira.json", '{"rows":[]}') + ";",
+        "window.HERANCA=" + embed("data/heranca.json", '{"cards":[],"missing":true}') + ";",
     ]))
     h = h.replace("/*JS*/", "\n".join([
-        s("src/app.core.js"), s("src/app.home.js"), s("src/app.history.js"), s("src/app.drawer.js"),
+        s("src/app.core.js"), s("src/app.home.js"), s("src/app.history.js"), s("src/app.heranca.js"), s("src/app.drawer.js"),
     ]))
     os.makedirs("dist", exist_ok=True)
     lib.assert_public(h, "dist/index.html")
