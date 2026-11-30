@@ -115,7 +115,17 @@ document.addEventListener("click",e=>{
   if(t.dataset.s){sortD=sortK===t.dataset.s?-sortD:1;sortK=t.dataset.s;return renderLista()}
 });
 $("#scrim").onclick=close;
-$("#q").oninput=e=>{S.q=e.target.value;if(S.q&&S.view==="home")S.view="lista";render()};
+function applySearch(e){
+  const v=e.target.value;
+  const jump=!!(v&&S.view==="home");
+  if(S.q===v&&!jump)return;
+  S.q=v;
+  if(jump)S.view="lista";
+  render();
+}
+$("#q").addEventListener("input",applySearch);
+$("#q").addEventListener("change",applySearch);
+$("#q").addEventListener("search",applySearch);
 $("#fSprint").onchange=e=>{S.sprint=e.target.value;render()};
 $("#fOpen").onchange=e=>{S.open=e.target.checked;render()};
 $("#fSys").onchange=e=>{S.sys=e.target.value;render()};
