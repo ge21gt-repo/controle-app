@@ -224,16 +224,6 @@
      0,
      0
     ]
-   },
-   {
-    "pessoa": "Sandro Laudares",
-    "valores": [
-     28,
-     40,
-     0,
-     0,
-     0
-    ]
    }
   ],
   "texto": "A segunda foi o dia mais cheio por causa dos PRs do atendimento e dos planos do Treinamento. A sexta foi o mais fraco: só Wagner commitou, e Cauã e Christian mexeram em cards."
@@ -535,41 +525,6 @@
    "Eduardo",
    "Triagem: criou PI2-578 a 582 (SIMM, chamados) e redistribuiu cards novos",
    "https://grupoge21.atlassian.net/browse/PI2-578"
-  ]
- ],
- "alerta": "Contar commits e PRs mede volume, não valor nem dificuldade. Um PR do Wagner e um card de dados do Christian não pesam o mesmo, e quem trabalha em branches de promoção (development, depois homologação, depois main) aparece com PRs duplicados.",
- "limites": [
-  [
-   "Ninguém lançou horas",
-   "O Jira não tem nenhum worklog no período, então não há medida de tempo gasto."
-  ],
-  [
-   "Sem e-mail de 05/12",
-   "O resumo só sai em dias úteis. A sexta 04/12 aparece no e-mail de 07/12, e o de 30/11 cobre a semana anterior."
-  ],
-  [
-   "Item ignorado",
-   "O e-mail de 01/12 cita lms-treinamento-idesp-front #12, que não está nos dados. Ficou fora."
-  ],
-  [
-   "Pessoas sem login do GitHub no painel",
-   "Christian, Eduardo e Vitoria não têm login do GitHub na configuração do painel. Nenhum login sem dono apareceu na semana, então eles não tiveram commits nos repositórios acompanhados."
-  ],
-  [
-   "João Batista",
-   "Não tem atividade no PI2 nem nos repositórios acompanhados nesta semana. O trabalho dele pode estar em outros projetos, como o DI."
-  ],
-  [
-   "Repositórios inacessíveis",
-   "lms-treinamento-idesp-infra e atendimentoIDESP não responderam (404) para o token de leitura."
-  ],
-  [
-   "Ações pela conta do Sandro Laudares",
-   "Os 40 comentários em lote e as 24 trocas de responsável são trabalho de organização, não de desenvolvimento."
-  ],
-  [
-   "Retratos diários",
-   "Os retratos de data/snapshots guardam o estado dos cards em cada dia, não quem fez cada ação. Por isso a semana foi montada a partir do histórico de mudanças do Jira (changelog) e do registro de eventos do painel, conferidos com o Jira e o GitHub diretamente."
   ]
  ]
 }

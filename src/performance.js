@@ -44,7 +44,7 @@ function heat(cols,linhas){
 function table(cols,rows,numFrom){
   return `<div class="tblw"><table class="lst"><thead><tr>${cols.map((c,i)=>`<th class="${i>=numFrom?"n":""}">${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i>=numFrom?"n":""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
-const SEC=[["resumo","Resumo da semana"],["resolvidos","Cards resolvidos no Jira"],["codigo","Codificação no GitHub"],["diario","Atividade por dia"],["tipos","Tipo de trabalho por pessoa"],["numeros","Números por pessoa"],["entregas","Principais entregas"],["limites","Limites dos dados"]];
+const SEC=[["resumo","Resumo da semana"],["resolvidos","Cards resolvidos no Jira"],["codigo","Codificação no GitHub"],["diario","Atividade por dia"],["tipos","Tipo de trabalho por pessoa"],["numeros","Números por pessoa"],["entregas","Principais entregas"]];
 
 function render(d){
   const nm=n=>esc(n);
@@ -90,9 +90,6 @@ function render(d){
   <h3 id="p-entregas">Principais entregas</h3>
   ${table(["Pessoa","Entrega","Link"],d.entregas.map(e=>[esc(e[0]),esc(e[1]),URLOK(e[2])?`<a href="${esc(e[2])}" target="_blank" rel="noopener">${esc(e[2].replace("https://","").replace("grupoge21.atlassian.net/browse/","Jira ").replace("github.com/ge21gt-repo/",""))}</a>`:""]),9)}
 
-  <h3 id="p-limites">Limites dos dados</h3>
-  <div class="note warn"><b>Leia os números com cuidado.</b> ${esc(d.alerta)}</div>
-  <div class="card"><dl class="notes">${d.limites.map(l=>`<dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd>`).join("")}</dl></div>
   <p class="cap" style="margin-top:14px">Fontes: ${d.fontes.map(esc).join(" · ")}</p>`;
   $("#pGerado").textContent="Gerado em "+d.geradoEm.split("-").reverse().join("/");
   document.title=d.titulo+" · Painel IDESP 2026";
