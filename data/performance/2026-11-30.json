@@ -1,0 +1,575 @@
+{
+ "semana": "2026-11-30",
+ "inicio": "2026-11-30",
+ "fim": "2026-12-04",
+ "rotulo": "30/11 a 04/12/2026",
+ "geradoEm": "2026-12-07",
+ "titulo": "Performance do time IDESP – semana 30/11 a 04/12/2026",
+ "resumo": "Quem resolveu cards no Jira, quem codou no GitHub e quem fez triagem e gestão, por pessoa e por dia.",
+ "fontes": [
+  "E-mails 'Resumo do time IDESP' de 01/12, 02/12, 03/12, 04/12 e 07/12/2026",
+  "Painel (data/history.json), coleta de 07/12 às 8h14",
+  "Jira PI2 (changelog, comentários e worklogs), lido em 07/12/2026",
+  "GitHub ge21gt-repo: commits, PRs, revisões e comentários, lido em 07/12/2026"
+ ],
+ "resumoTexto": "Na semana, 19 cards foram para Done e 5 para Em produção. O time fez 85 commits de código e abriu 61 PRs, dos quais 57 tiveram merge.",
+ "metricas": [
+  {
+   "valor": "19",
+   "rotulo": "Cards para Done",
+   "detalhe": "8 do Cauã, 5 do Christian"
+  },
+  {
+   "valor": "85",
+   "rotulo": "Commits de código",
+   "detalhe": "mais 54 commits de merge"
+  },
+  {
+   "valor": "57",
+   "rotulo": "PRs com merge",
+   "detalhe": "de 61 abertos"
+  },
+  {
+   "valor": "4",
+   "rotulo": "Revisões de PR",
+   "detalhe": "todas entre André e Sandro Firmino"
+  }
+ ],
+ "destaque": "Cauã fechou a maior parte das entregas do Treinamento: 8 cards foram para Done. Wagner concentrou o código, com 37 PRs no painel de atendimento, mas eles usam chaves TASK e não cards PI2, e entraram na main sem revisão. Christian e Eduardo trabalharam no Jira (triagem, criação de cards e sprint) e não têm atividade no GitHub. Quase não houve revisão de código: foram 4 revisões na semana.",
+ "resolvidos": {
+  "rotulos": [
+   "Cauã",
+   "Christian",
+   "Sandro L.",
+   "Wagner",
+   "André",
+   "S. Firmino"
+  ],
+  "series": [
+   {
+    "nome": "Para Done",
+    "valores": [
+     8,
+     5,
+     4,
+     2,
+     0,
+     0
+    ]
+   },
+   {
+    "nome": "Para Em produção",
+    "valores": [
+     0,
+     2,
+     0,
+     3,
+     0,
+     0
+    ]
+   }
+  ],
+  "notas": [
+   [
+    "Cauã Dias",
+    "PI2-472, 477, 539, 541, 542, 543, 544 e 545 (Treinamento, frontend). Todos estão no nome dele."
+   ],
+   [
+    "Christian Rezende Freitas",
+    "PI2-37 e 378 (dados e ortofotos). PI2-379, 380 e 382 estão no nome do Wagner. Levou PI2-284 e 519 para Em produção."
+   ],
+   [
+    "Wagner Miranda Alexandre",
+    "PI2-366 (erro Geonetwork) e 367 (fragilidade Geoserver). Levou PI2-246, 275 e 361 para Em produção."
+   ],
+   [
+    "Sandro Laudares",
+    "Fechou o Sistema de Certidão: PI2-290, 344, 346 e 348."
+   ],
+   [
+    "André e Sandro Firmino",
+    "Nenhum card foi para Done. Levaram PI2-100, 386, 575 e 576 para Em testes ou Em aprovação."
+   ]
+  ]
+ },
+ "codigo": {
+  "legenda": "Commits sem os de merge, em todas as branches acompanhadas pelo painel e na branch padrão de cada repositório",
+  "rotulos": [
+   "Wagner",
+   "Cauã",
+   "André",
+   "Gabriel",
+   "S. Firmino"
+  ],
+  "series": [
+   {
+    "nome": "Commits",
+    "valores": [
+     41,
+     23,
+     9,
+     8,
+     4
+    ]
+   },
+   {
+    "nome": "PRs abertos",
+    "valores": [
+     37,
+     9,
+     9,
+     0,
+     6
+    ]
+   },
+   {
+    "nome": "Revisões feitas",
+    "valores": [
+     0,
+     0,
+     1,
+     0,
+     3
+    ]
+   }
+  ],
+  "texto": "Os PRs do Wagner são todos nos repositórios atendimento-idesp-api e atendimento-idesp-ui (TASK-080 a TASK-098), e todos os 34 com merge foram direto para a main. Os PRs do Cauã, do André e do Sandro Firmino passam por development ou staging antes de chegar à produção, então um mesmo recurso aparece em dois PRs. Gabriel trabalhou nas branches development e homologacao do repositório treinamento, sem PR no período."
+ },
+ "diario": {
+  "legenda": "Eventos registrados por dia: mudanças nos cards do Jira, comentários, commits, PRs abertos, revisões e deploys",
+  "colunas": [
+   "Seg 30/11",
+   "Ter 01/12",
+   "Qua 02/12",
+   "Qui 03/12",
+   "Sex 04/12"
+  ],
+  "linhas": [
+   {
+    "pessoa": "Wagner",
+    "valores": [
+     57,
+     32,
+     4,
+     21,
+     5
+    ]
+   },
+   {
+    "pessoa": "Cauã",
+    "valores": [
+     49,
+     0,
+     0,
+     8,
+     6
+    ]
+   },
+   {
+    "pessoa": "Sandro Firmino",
+    "valores": [
+     8,
+     8,
+     20,
+     11,
+     0
+    ]
+   },
+   {
+    "pessoa": "André",
+    "valores": [
+     0,
+     10,
+     31,
+     4,
+     0
+    ]
+   },
+   {
+    "pessoa": "Christian",
+    "valores": [
+     4,
+     0,
+     19,
+     0,
+     10
+    ]
+   },
+   {
+    "pessoa": "Eduardo",
+    "valores": [
+     13,
+     0,
+     1,
+     13,
+     3
+    ]
+   },
+   {
+    "pessoa": "Gabriel",
+    "valores": [
+     4,
+     13,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "pessoa": "Vitoria",
+    "valores": [
+     0,
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "pessoa": "Sandro Laudares",
+    "valores": [
+     28,
+     40,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "texto": "A segunda foi o dia mais cheio por causa dos PRs do atendimento e dos planos do Treinamento. A sexta foi o mais fraco: só Wagner commitou, e Cauã e Christian mexeram em cards."
+ },
+ "tipos": {
+  "legenda": "Gestão de cards inclui status, criação, troca de responsável e sprint. Código inclui commits, commits de merge e PRs abertos.",
+  "categorias": [
+   "Código",
+   "Gestão de cards",
+   "Comentários e revisões",
+   "Deploys"
+  ],
+  "barras": [
+   {
+    "pessoa": "Wagner",
+    "valores": [
+     112,
+     6,
+     1,
+     0
+    ]
+   },
+   {
+    "pessoa": "Sandro Laudares",
+    "valores": [
+     0,
+     28,
+     40,
+     0
+    ]
+   },
+   {
+    "pessoa": "Cauã",
+    "valores": [
+     41,
+     18,
+     4,
+     0
+    ]
+   },
+   {
+    "pessoa": "Sandro Firmino",
+    "valores": [
+     18,
+     11,
+     6,
+     12
+    ]
+   },
+   {
+    "pessoa": "André",
+    "valores": [
+     21,
+     12,
+     8,
+     5
+    ]
+   },
+   {
+    "pessoa": "Christian",
+    "valores": [
+     0,
+     38,
+     4,
+     0
+    ]
+   },
+   {
+    "pessoa": "Eduardo",
+    "valores": [
+     0,
+     29,
+     10,
+     0
+    ]
+   },
+   {
+    "pessoa": "Gabriel",
+    "valores": [
+     8,
+     0,
+     6,
+     3
+    ]
+   },
+   {
+    "pessoa": "Vitoria",
+    "valores": [
+     0,
+     1,
+     1,
+     0
+    ]
+   }
+  ],
+  "texto": "São perfis diferentes. Wagner, Cauã e Gabriel são quase só código. André e Sandro Firmino fazem o ciclo inteiro, de card, código, revisão e deploy. Christian e Eduardo fazem triagem e planejamento no Jira. O volume do Sandro Laudares vem do fechamento da Certidão e de comentários em lote ligando cards às issues do GitHub."
+ },
+ "tabelaJira": [
+  {
+   "pessoa": "Cauã Dias",
+   "done": 8,
+   "status": 18,
+   "criados": 0,
+   "comentarios": 0,
+   "responsavel": 0,
+   "sprint": 0,
+   "producao": 0
+  },
+  {
+   "pessoa": "Christian Rezende Freitas",
+   "done": 5,
+   "status": 19,
+   "criados": 3,
+   "comentarios": 4,
+   "responsavel": 7,
+   "sprint": 9,
+   "producao": 2
+  },
+  {
+   "pessoa": "Sandro Laudares",
+   "done": 4,
+   "status": 4,
+   "criados": 0,
+   "comentarios": 40,
+   "responsavel": 24,
+   "sprint": 0,
+   "producao": 0
+  },
+  {
+   "pessoa": "Wagner Miranda Alexandre",
+   "done": 2,
+   "status": 6,
+   "criados": 0,
+   "comentarios": 0,
+   "responsavel": 0,
+   "sprint": 0,
+   "producao": 3
+  },
+  {
+   "pessoa": "André Felipe Vale da Silva",
+   "done": 0,
+   "status": 8,
+   "criados": 2,
+   "comentarios": 6,
+   "responsavel": 1,
+   "sprint": 1,
+   "producao": 0
+  },
+  {
+   "pessoa": "Sandro Firmino",
+   "done": 0,
+   "status": 7,
+   "criados": 2,
+   "comentarios": 3,
+   "responsavel": 2,
+   "sprint": 0,
+   "producao": 0
+  },
+  {
+   "pessoa": "Eduardo Borges de Souza",
+   "done": 0,
+   "status": 1,
+   "criados": 5,
+   "comentarios": 10,
+   "responsavel": 14,
+   "sprint": 9,
+   "producao": 0
+  },
+  {
+   "pessoa": "Vitoria Marche",
+   "done": 0,
+   "status": 1,
+   "criados": 0,
+   "comentarios": 1,
+   "responsavel": 0,
+   "sprint": 0,
+   "producao": 0
+  },
+  {
+   "pessoa": "Gabriel Cicotoste",
+   "done": 0,
+   "status": 0,
+   "criados": 0,
+   "comentarios": 0,
+   "responsavel": 0,
+   "sprint": 0,
+   "producao": 0
+  }
+ ],
+ "tabelaGithub": [
+  {
+   "pessoa": "Wagner Miranda Alexandre",
+   "commits": 41,
+   "merges": 34,
+   "prs": 37,
+   "prsMerge": 34,
+   "revisoes": 0,
+   "comentarios": 1,
+   "deploys": 0
+  },
+  {
+   "pessoa": "Cauã Dias",
+   "commits": 23,
+   "merges": 9,
+   "prs": 9,
+   "prsMerge": 9,
+   "revisoes": 0,
+   "comentarios": 4,
+   "deploys": 0
+  },
+  {
+   "pessoa": "André Felipe Vale da Silva",
+   "commits": 9,
+   "merges": 3,
+   "prs": 9,
+   "prsMerge": 8,
+   "revisoes": 1,
+   "comentarios": 1,
+   "deploys": 5
+  },
+  {
+   "pessoa": "Gabriel Cicotoste",
+   "commits": 8,
+   "merges": 0,
+   "prs": 0,
+   "prsMerge": 0,
+   "revisoes": 0,
+   "comentarios": 6,
+   "deploys": 3
+  },
+  {
+   "pessoa": "Sandro Firmino",
+   "commits": 4,
+   "merges": 8,
+   "prs": 6,
+   "prsMerge": 6,
+   "revisoes": 3,
+   "comentarios": 0,
+   "deploys": 12
+  }
+ ],
+ "entregas": [
+  [
+   "Cauã",
+   "Treinamento: modo escuro, chat em gaveta, sumário de módulos e capa de vídeo (PI2-539, 541, 542, 543), em Done",
+   "https://github.com/ge21gt-repo/lms-treinamento-idesp-front/pull/62"
+  ],
+  [
+   "Cauã",
+   "Janela Conteúdos da unidade em duas colunas (PI2-539)",
+   "https://github.com/ge21gt-repo/lms-treinamento-idesp-front/pull/69"
+  ],
+  [
+   "Wagner",
+   "Painel de atendimento: TASK-080 a 097, com filas, perfis, gráficos, modo escuro, menções, importação da planilha e colunas arrastáveis",
+   "https://github.com/ge21gt-repo/atendimento-idesp-ui/pull/50"
+  ],
+  [
+   "Wagner",
+   "PI2-366 (erro Geonetwork) e PI2-367 (fragilidade Geoserver), em Done",
+   "https://grupoge21.atlassian.net/browse/PI2-367"
+  ],
+  [
+   "André",
+   "PI2-575: Download Bases com a role I_DOWNLOAD_BASES no portal, no visualizador e no SIMM, em produção",
+   "https://github.com/ge21gt-repo/idesp-portal/pull/311"
+  ],
+  [
+   "André",
+   "PI2-386: botão de associações do SIMM corrigido em homologação",
+   "https://github.com/ge21gt-repo/idesp-simm-front/pull/578"
+  ],
+  [
+   "Sandro Firmino",
+   "PI2-576: client do Keycloak escolhido pelo system em /management, em produção",
+   "https://github.com/ge21gt-repo/idesp-simm-api/pull/241"
+  ],
+  [
+   "Sandro Firmino",
+   "PI2-100: camadas WMS esperando o Keycloak (visualizador)",
+   "https://github.com/ge21gt-repo/idesp-visualizador-ui/pull/428"
+  ],
+  [
+   "Sandro Firmino",
+   "PI2-555: grupos em formulários (SIMM), em produção",
+   "https://github.com/ge21gt-repo/idesp-simm-front/pull/577"
+  ],
+  [
+   "Christian",
+   "PI2-37 e 378 (mosaico COG 2010 e VM de ortofotos), em Done. Criou PI2-572, 573 e 574 (Carga de dados)",
+   "https://grupoge21.atlassian.net/browse/PI2-378"
+  ],
+  [
+   "Gabriel",
+   "Treinamento backend: RBAC de inscrição, validação de MIME, atribuição de curso em lote (#136)",
+   "https://github.com/ge21gt-repo/treinamento"
+  ],
+  [
+   "Eduardo",
+   "Triagem: criou PI2-578 a 582 (SIMM, chamados) e redistribuiu cards novos",
+   "https://grupoge21.atlassian.net/browse/PI2-578"
+  ]
+ ],
+ "alerta": "Contar commits e PRs mede volume, não valor nem dificuldade. Um PR do Wagner e um card de dados do Christian não pesam o mesmo, e quem trabalha em branches de promoção (development, depois homologação, depois main) aparece com PRs duplicados.",
+ "limites": [
+  [
+   "Ninguém lançou horas",
+   "O Jira não tem nenhum worklog no período, então não há medida de tempo gasto."
+  ],
+  [
+   "Sem e-mail de 05/12",
+   "O resumo só sai em dias úteis. A sexta 04/12 aparece no e-mail de 07/12, e o de 30/11 cobre a semana anterior."
+  ],
+  [
+   "Item ignorado",
+   "O e-mail de 01/12 cita lms-treinamento-idesp-front #12, que não está nos dados. Ficou fora."
+  ],
+  [
+   "Pessoas sem login do GitHub no painel",
+   "Christian, Eduardo e Vitoria não têm login do GitHub na configuração do painel. Nenhum login sem dono apareceu na semana, então eles não tiveram commits nos repositórios acompanhados."
+  ],
+  [
+   "João Batista",
+   "Não tem atividade no PI2 nem nos repositórios acompanhados nesta semana. O trabalho dele pode estar em outros projetos, como o DI."
+  ],
+  [
+   "Repositórios inacessíveis",
+   "lms-treinamento-idesp-infra e atendimentoIDESP não responderam (404) para o token de leitura."
+  ],
+  [
+   "Ações pela conta do Sandro Laudares",
+   "Os 40 comentários em lote e as 24 trocas de responsável são trabalho de organização, não de desenvolvimento."
+  ],
+  [
+   "Retratos diários",
+   "Os retratos de data/snapshots guardam o estado dos cards em cada dia, não quem fez cada ação. Por isso a semana foi montada a partir do histórico de mudanças do Jira (changelog) e do registro de eventos do painel, conferidos com o Jira e o GitHub diretamente."
+  ]
+ ]
+}
