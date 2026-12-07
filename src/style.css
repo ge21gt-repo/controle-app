@@ -297,3 +297,6 @@ body.planlist .stchips{display:none}
   .ew{grid-column:2}
   body.hist main,body.home main{padding:24px 16px 60px}
 }
+
+.seg a.seglink{display:inline-block;padding:6px 12px;font-size:13px;font-weight:700;border-radius:5px;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.seg a.seglink:hover{border-color:var(--rust);color:var(--rust)}

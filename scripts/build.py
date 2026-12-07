@@ -35,6 +35,26 @@ def main():
     os.makedirs(os.path.join("dist", "assets"), exist_ok=True)
     shutil.copyfile(logo, os.path.join("dist", "assets", "ge21gt.png"))
     print("dist/index.html", len(h), "bytes")
+    build_performance()
+
+
+def build_performance():
+    """Página /performance.html (relatório semanal) e os JSON de data/performance/."""
+    tpl = "src/performance.template.html"
+    if not os.path.exists(tpl):
+        return
+    h = s(tpl).replace("/*CSS*/", s("src/style.css")).replace("/*PCSS*/", s("src/performance.css")).replace("/*PJS*/", s("src/performance.js"))
+    lib.assert_public(h, "dist/performance.html")
+    open("dist/performance.html", "w", encoding="utf-8").write(h)
+    src, dst = os.path.join("data", "performance"), os.path.join("dist", "data", "performance")
+    if os.path.isdir(src):
+        os.makedirs(dst, exist_ok=True)
+        for f in sorted(os.listdir(src)):
+            if f.endswith(".json"):
+                raw = s(os.path.join(src, f))
+                lib.assert_public(raw, f)
+                open(os.path.join(dst, f), "w", encoding="utf-8").write(raw)
+    print("dist/performance.html", len(h), "bytes")
 
 
 if __name__ == "__main__":

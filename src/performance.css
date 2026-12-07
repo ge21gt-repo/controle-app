@@ -1,0 +1,37 @@
+body.perfpage{overflow:auto;display:block;height:auto;min-height:100%}
+.perf{max-width:1180px;margin:0 auto;padding:22px 24px 70px;overflow:visible}
+.perf h2{font-family:var(--serif);font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1.1;margin-bottom:6px}
+.perf h3{font-family:var(--serif);font-weight:800;font-size:18px;letter-spacing:-.01em;margin:34px 0 4px}
+.perf h4{font-size:13px;font-weight:700;margin:18px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.perf .lead{color:var(--muted);max-width:760px;margin-bottom:14px}
+.perf .cap{color:var(--muted);font-size:12px;margin:0 0 10px}
+.perf .txt{max-width:820px;margin-top:10px}
+.perf .toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 6px;font-size:13px;font-weight:600}
+.perf .toc a{text-decoration:none;color:var(--rust)}
+.perf .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.perf .kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.perf .kpi b{display:block;font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.perf .kpi span{display:block;font-weight:700;margin-top:6px}
+.perf .kpi small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.perf .note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:5px;padding:12px 16px;max-width:900px;margin:12px 0}
+.perf .note.warn{border-left-color:var(--rust)}
+.perf .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px}
+.perf .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.perf svg text{font-family:var(--sans);fill:var(--ink)}
+.perf svg .ax{fill:var(--muted);font-size:11px}
+.perf .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin-bottom:8px}
+.perf .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.perf dl.notes dt{font-weight:700;margin-top:10px}
+.perf dl.notes dd{color:var(--muted);font-size:13px}
+.perf .tblw{overflow-x:auto}
+.perf table.lst tr{cursor:default}
+.perf table.lst td.n,.perf table.lst th.n{text-align:right;font-family:var(--mono)}
+.perf table.lst th{position:static;cursor:default}
+.perf .hm{display:grid;gap:3px;align-items:center;font-size:12px}
+.perf .hm .c{height:30px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11.5px}
+.perf .hm .h{color:var(--muted);font-weight:700;text-align:center;font-size:11px}
+.perf .hm .r{font-weight:700;padding-right:6px}
+a.back{font-size:13px;font-weight:700;color:var(--rust);text-decoration:none}
+.seg a.seglink{display:inline-block;padding:6px 12px;font-size:13px;font-weight:700;border-radius:5px;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.seg a.seglink:hover{border-color:var(--rust);color:var(--rust)}
+@media(max-width:600px){.perf{padding:16px 14px 60px}.perf .two{grid-template-columns:1fr}}
