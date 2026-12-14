@@ -85,7 +85,7 @@ function render(d){
   ${table(["Pessoa","Para Done","Mudanças de status","Cards criados","Comentários","Trocas de responsável","Ajustes de sprint"],jr,1)}
   <h4>GitHub e deploys</h4>
   ${table(["Pessoa","Commits","Commits de merge","PRs abertos","PRs com merge","Revisões","Comentários","Deploys"],gr,1)}
-  <p class="cap" style="margin-top:8px">Christian, Eduardo, Vitoria e Sandro Laudares não tiveram atividade nos repositórios acompanhados. Os deploys contam execuções de workflow com sucesso, atribuídas a quem disparou.</p>
+  <p class="cap" style="margin-top:8px">${esc(d.notaGithub||"Os deploys contam execuções de workflow com sucesso, atribuídas a quem disparou.")}</p>
 
   <h3 id="p-entregas">Principais entregas</h3>
   ${table(["Pessoa","Entrega","Link"],d.entregas.map(e=>[esc(e[0]),esc(e[1]),URLOK(e[2])?`<a href="${esc(e[2])}" target="_blank" rel="noopener">${esc(e[2].replace("https://","").replace("grupoge21.atlassian.net/browse/","Jira ").replace("github.com/ge21gt-repo/",""))}</a>`:""]),9)}
