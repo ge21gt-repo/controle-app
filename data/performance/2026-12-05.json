@@ -1,0 +1,573 @@
+{
+ "semana": "2026-12-05",
+ "inicio": "2026-12-05",
+ "fim": "2026-12-12",
+ "rotulo": "05/12 a 12/12/2026",
+ "geradoEm": "2026-12-14",
+ "titulo": "Performance do time IDESP – semana 05/12 a 12/12/2026",
+ "resumo": "Quem resolveu cards no Jira, quem codou no GitHub e quem fez triagem e gestão, por pessoa e por dia.",
+ "fontes": [
+  "E-mails 'Resumo do time IDESP' de 08/12, 09/12, 10/12, 11/12 e 14/12/2026",
+  "Painel (data/history.json), coleta de 14/12 às 8h15",
+  "Jira PI2 (changelog, comentários e worklogs), lido em 14/12/2026",
+  "GitHub ge21gt-repo: commits, PRs, revisões e comentários, lido em 14/12/2026"
+ ],
+ "resumoTexto": "Na semana, 64 cards foram para Done e 5 para Em produção, mas 55 dos Done vieram de um fechamento em lote de cards que já estavam em produção. Sem o lote, foram 9 cards concluídos. O time fez 25 commits de código e abriu 27 PRs, dos quais 27 tiveram merge.",
+ "metricas": [
+  {
+   "valor": "64",
+   "rotulo": "Cards para Done",
+   "detalhe": "61 do Cauã, 55 deles no fechamento em lote de 09/12"
+  },
+  {
+   "valor": "5",
+   "rotulo": "Cards para Em produção",
+   "detalhe": "3 do Sandro Firmino, 2 do André"
+  },
+  {
+   "valor": "25",
+   "rotulo": "Commits de código",
+   "detalhe": "mais 27 commits de merge; Wagner fez 7"
+  },
+  {
+   "valor": "27",
+   "rotulo": "PRs com merge",
+   "detalhe": "de 27 abertos na semana; 8 do Wagner e 8 do Sandro Firmino"
+  },
+  {
+   "valor": "2",
+   "rotulo": "Revisões de PR",
+   "detalhe": "as duas do André, em PRs do Sandro Firmino"
+  }
+ ],
+ "destaque": "Cauã concentrou o Jira: 61 dos 64 cards em Done. Desses, 55 foram o fechamento em lote de 09/12, de cards que já estavam em Em produção e eram de vários responsáveis. Os outros 6 foram trabalho dele: quatro ajustes de frontend do Treinamento, criados e fechados no mesmo dia, e dois estudos. Wagner foi quem mais commitou (7) e quem mais fez merge de PRs (8), todos direto na main do painel de atendimento e sem revisão. Só houve 2 revisões de PR na semana. O trabalho se concentrou em 07/12, 09/12 e 10/12: terça, sexta e o fim de semana quase não tiveram registro.",
+ "resolvidos": {
+  "rotulos": [
+   "Cauã",
+   "Vitoria",
+   "Sandro Firmino",
+   "André"
+  ],
+  "series": [
+   {
+    "nome": "Para Done",
+    "valores": [
+     61,
+     3,
+     0,
+     0
+    ]
+   },
+   {
+    "nome": "Para Em produção",
+    "valores": [
+     0,
+     0,
+     3,
+     2
+    ]
+   }
+  ],
+  "notas": [
+   [
+    "Cauã Dias",
+    "61 cards para Done. 55 foram o fechamento em lote de 09/12, de Em produção para Done (de PI2-35 a PI2-555), com responsáveis diversos: André 15, Sandro Firmino 14, o próprio Cauã 12, Wagner 5, Christian 5, João Batista 1 e 3 sem responsável. Os outros 6 foram PI2-593 a 596 (criados e fechados em 09/12) e os estudos PI2-537 e 540."
+   ],
+   [
+    "Vitoria Marche",
+    "PI2-369, 482 e 498 para Done. O PI2-498 estava com o Wagner e passou para ela. Também começou o PI2-481 (Fotoíndice 1962 no GeoImage)."
+   ],
+   [
+    "Sandro Firmino",
+    "Levou PI2-100, 252 e 555 para Em produção. PI2-577 e 598 foram para Em testes."
+   ],
+   [
+    "André Felipe Vale da Silva",
+    "Levou PI2-365 e 386 para Em produção. PI2-388 e 571 foram para Em testes."
+   ],
+   [
+    "Eduardo e Christian",
+    "Nenhum card foi para Done. O PI2-160 voltou de Em produção para To Do em 07/12, porque o comportamento pedido mudou."
+   ]
+  ]
+ },
+ "codigo": {
+  "legenda": "Commits sem os de merge, em todas as branches acompanhadas pelo painel e na branch padrão de cada repositório",
+  "rotulos": [
+   "Wagner",
+   "André",
+   "João Batista",
+   "Sandro Firmino",
+   "Cauã",
+   "Gabriel"
+  ],
+  "series": [
+   {
+    "nome": "Commits",
+    "valores": [
+     7,
+     5,
+     5,
+     4,
+     3,
+     1
+    ]
+   },
+   {
+    "nome": "PRs abertos",
+    "valores": [
+     6,
+     5,
+     0,
+     8,
+     5,
+     0
+    ]
+   },
+   {
+    "nome": "Revisões feitas",
+    "valores": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "texto": "Os 8 PRs do Wagner com merge são todos nos repositórios atendimento-idesp-api e atendimento-idesp-ui (TASK-098 a TASK-102) e foram direto para a main. Dois deles foram abertos em 04/12 e entram aqui só pelo merge. Sandro Firmino, André e Cauã passam por staging, development ou homologacao antes da produção, então um mesmo recurso aparece em mais de um PR. João Batista fez 5 commits no IDESP-devOps na noite de sábado, 12/12 (plano de migração do PostgreSQL legado, retirada do GeoServer Cloud legado e GeoSIMM com infraestrutura compartilhada), e os PRs desse repositório saíram da conta compartilhada ge21gt. Gabriel teve 1 commit no repositório treinamento e fechou issues."
+ },
+ "diario": {
+  "legenda": "Eventos registrados por dia: mudanças nos cards do Jira, comentários, commits, PRs abertos, revisões e deploys",
+  "colunas": [
+   "Sáb 05/12",
+   "Dom 06/12",
+   "Seg 07/12",
+   "Ter 08/12",
+   "Qua 09/12",
+   "Qui 10/12",
+   "Sex 11/12",
+   "Sáb 12/12"
+  ],
+  "linhas": [
+   {
+    "pessoa": "Cauã",
+    "valores": [
+     0,
+     0,
+     2,
+     0,
+     75,
+     14,
+     0,
+     0
+    ]
+   },
+   {
+    "pessoa": "Sandro Firmino",
+    "valores": [
+     0,
+     0,
+     27,
+     0,
+     8,
+     6,
+     0,
+     0
+    ]
+   },
+   {
+    "pessoa": "André",
+    "valores": [
+     0,
+     0,
+     7,
+     0,
+     10,
+     15,
+     0,
+     0
+    ]
+   },
+   {
+    "pessoa": "Eduardo",
+    "valores": [
+     0,
+     0,
+     5,
+     0,
+     24,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "pessoa": "Wagner",
+    "valores": [
+     0,
+     0,
+     5,
+     0,
+     13,
+     3,
+     0,
+     0
+    ]
+   },
+   {
+    "pessoa": "Gabriel",
+    "valores": [
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     8,
+     0
+    ]
+   },
+   {
+    "pessoa": "Vitoria",
+    "valores": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     9,
+     0,
+     0
+    ]
+   },
+   {
+    "pessoa": "João Batista",
+    "valores": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5
+    ]
+   },
+   {
+    "pessoa": "Christian",
+    "valores": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "texto": "A quarta, 09/12, foi o dia mais cheio, por causa do fechamento em lote do Cauã (75 eventos dele no dia). A segunda, 07/12, concentrou os merges e deploys de Sandro Firmino e André. Não houve registro no fim de semana de 05 e 06/12 nem na terça, 08/12. Na sexta, 11/12, só Gabriel apareceu, fechando issues do Treinamento. No sábado, 12/12, só João Batista commitou."
+ },
+ "tipos": {
+  "legenda": "Gestão de cards inclui status, criação, troca de responsável e sprint. Código inclui commits, commits de merge e PRs abertos.",
+  "categorias": [
+   "Código",
+   "Gestão de cards",
+   "Comentários e revisões",
+   "Deploys"
+  ],
+  "barras": [
+   {
+    "pessoa": "Cauã",
+    "valores": [
+     13,
+     74,
+     2,
+     2
+    ]
+   },
+   {
+    "pessoa": "Sandro Firmino",
+    "valores": [
+     20,
+     6,
+     2,
+     13
+    ]
+   },
+   {
+    "pessoa": "Eduardo",
+    "valores": [
+     0,
+     22,
+     12,
+     0
+    ]
+   },
+   {
+    "pessoa": "André",
+    "valores": [
+     15,
+     9,
+     3,
+     5
+    ]
+   },
+   {
+    "pessoa": "Wagner",
+    "valores": [
+     21,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "pessoa": "Gabriel",
+    "valores": [
+     1,
+     0,
+     9,
+     0
+    ]
+   },
+   {
+    "pessoa": "Vitoria",
+    "valores": [
+     0,
+     7,
+     2,
+     0
+    ]
+   },
+   {
+    "pessoa": "João Batista",
+    "valores": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "pessoa": "ge21gt",
+    "valores": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "pessoa": "Christian",
+    "valores": [
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  ],
+  "texto": "O perfil do Cauã nesta semana é quase todo gestão de cards, por causa do lote de 55. Wagner e João Batista são quase só código. Sandro Firmino e André fazem o ciclo inteiro, de card, código, revisão e deploy, e Sandro Firmino registrou 13 deploys. Eduardo criou 8 cards, redistribuiu responsáveis e ajustou a sprint. Gabriel comentou e fechou issues no GitHub."
+ },
+ "notaGithub": "Christian, Eduardo e Vitoria não tiveram atividade nos repositórios acompanhados. Os deploys contam execuções de workflow com sucesso, atribuídas a quem disparou. Os PRs com merge do Wagner superam os abertos porque dois foram abertos em 04/12.",
+ "tabelaJira": [
+  {
+   "pessoa": "Cauã Dias",
+   "done": 61,
+   "status": 69,
+   "criados": 4,
+   "comentarios": 2,
+   "responsavel": 1,
+   "sprint": 0,
+   "producao": 0
+  },
+  {
+   "pessoa": "Eduardo Borges de Souza",
+   "done": 0,
+   "status": 1,
+   "criados": 8,
+   "comentarios": 12,
+   "responsavel": 8,
+   "sprint": 5,
+   "producao": 0
+  },
+  {
+   "pessoa": "Sandro Firmino",
+   "done": 0,
+   "status": 6,
+   "criados": 0,
+   "comentarios": 2,
+   "responsavel": 0,
+   "sprint": 0,
+   "producao": 3
+  },
+  {
+   "pessoa": "André Felipe Vale da Silva",
+   "done": 0,
+   "status": 6,
+   "criados": 2,
+   "comentarios": 1,
+   "responsavel": 1,
+   "sprint": 0,
+   "producao": 2
+  },
+  {
+   "pessoa": "Vitoria Marche",
+   "done": 3,
+   "status": 4,
+   "criados": 0,
+   "comentarios": 2,
+   "responsavel": 3,
+   "sprint": 0,
+   "producao": 0
+  },
+  {
+   "pessoa": "Christian Rezende Freitas",
+   "done": 0,
+   "status": 0,
+   "criados": 0,
+   "comentarios": 0,
+   "responsavel": 1,
+   "sprint": 0,
+   "producao": 0
+  }
+ ],
+ "tabelaGithub": [
+  {
+   "pessoa": "Wagner Miranda Alexandre",
+   "commits": 7,
+   "merges": 8,
+   "prs": 6,
+   "prsMerge": 8,
+   "revisoes": 0,
+   "comentarios": 0,
+   "deploys": 0
+  },
+  {
+   "pessoa": "André Felipe Vale da Silva",
+   "commits": 5,
+   "merges": 5,
+   "prs": 5,
+   "prsMerge": 5,
+   "revisoes": 2,
+   "comentarios": 0,
+   "deploys": 5
+  },
+  {
+   "pessoa": "João Artur de Ligorio Batista",
+   "commits": 5,
+   "merges": 0,
+   "prs": 0,
+   "prsMerge": 0,
+   "revisoes": 0,
+   "comentarios": 0,
+   "deploys": 0
+  },
+  {
+   "pessoa": "Sandro Firmino",
+   "commits": 4,
+   "merges": 8,
+   "prs": 8,
+   "prsMerge": 8,
+   "revisoes": 0,
+   "comentarios": 0,
+   "deploys": 13
+  },
+  {
+   "pessoa": "Cauã Dias",
+   "commits": 3,
+   "merges": 5,
+   "prs": 5,
+   "prsMerge": 5,
+   "revisoes": 0,
+   "comentarios": 0,
+   "deploys": 2
+  },
+  {
+   "pessoa": "Gabriel Cicotoste",
+   "commits": 1,
+   "merges": 0,
+   "prs": 0,
+   "prsMerge": 0,
+   "revisoes": 0,
+   "comentarios": 9,
+   "deploys": 0
+  },
+  {
+   "pessoa": "ge21gt (conta compartilhada)",
+   "commits": 0,
+   "merges": 1,
+   "prs": 3,
+   "prsMerge": 1,
+   "revisoes": 0,
+   "comentarios": 0,
+   "deploys": 0
+  }
+ ],
+ "entregas": [
+  [
+   "Cauã",
+   "Treinamento: cursos obrigatórios com selo e inscrição em lote (PI2-538) e novos formatos de upload (PI2-536), em Em testes na homologação",
+   "https://github.com/ge21gt-repo/lms-treinamento-idesp-front/pull/71"
+  ],
+  [
+   "Cauã",
+   "Fechamento em lote de 55 cards de Em produção para Done (de PI2-35 a PI2-555), mais PI2-537 e 540 em Done",
+   "https://grupoge21.atlassian.net/browse/PI2-555"
+  ],
+  [
+   "Wagner",
+   "Painel de atendimento: TASK-098 a 102, com importação da planilha sem botão, supervisor vendo todos os chamados e agindo em qualquer um, e login Keycloak atualizando o e-mail",
+   "https://github.com/ge21gt-repo/atendimento-idesp-ui/pull/53"
+  ],
+  [
+   "André",
+   "PI2-386: tela de associações do formulário corrigida no SIMM, em produção. PI2-365 também em produção",
+   "https://github.com/ge21gt-repo/idesp-simm-front/pull/583"
+  ],
+  [
+   "André",
+   "Visualizador do GeoNetwork: modo embutido e camadas pela URL (PI2-571), contexto próprio via /geonetwork. A opção \"não listar\" foi feita e revertida no mesmo dia",
+   "https://github.com/ge21gt-repo/idesp-visualizador-ui/pull/435"
+  ],
+  [
+   "Sandro Firmino",
+   "Grupos \"Todos\" no SIMM e PI2-252, em produção",
+   "https://github.com/ge21gt-repo/idesp-simm-api/pull/244"
+  ],
+  [
+   "Sandro Firmino",
+   "PI2-100: camadas do visualizador, em produção",
+   "https://github.com/ge21gt-repo/idesp-visualizador-ui/pull/431"
+  ],
+  [
+   "Sandro Firmino",
+   "PI2-598: endpoint público de contexto do GeoNetwork, em Em testes",
+   "https://github.com/ge21gt-repo/idesp-visualizador-api/pull/149"
+  ],
+  [
+   "Eduardo",
+   "Triagem: criou 8 cards (PI2-584, 587 a 592 e 597, bugs e melhorias do SIMM e do SIMM HUB) e redistribuiu responsáveis",
+   "https://grupoge21.atlassian.net/browse/PI2-584"
+  ],
+  [
+   "Vitoria",
+   "PI2-369, 482 e 498 em Done e PI2-481 (Fotoíndice 1962) em andamento",
+   "https://grupoge21.atlassian.net/browse/PI2-481"
+  ],
+  [
+   "Gabriel",
+   "Fechou 8 issues do repositório treinamento (108 a 115): aula ao vivo, capa de vídeo, curso obrigatório, upload em partes e formatos aceitos",
+   "https://github.com/ge21gt-repo/treinamento/issues/140"
+  ],
+  [
+   "João Batista",
+   "IDESP-devOps: plano de migração manual do PostgreSQL legado (TASK-043), retirada do GeoServer Cloud legado e GeoSIMM isolado",
+   "https://github.com/ge21gt-repo/IDESP-devOps/pull/44"
+  ]
+ ]
+}
