@@ -569,5 +569,51 @@
    "IDESP-devOps: plano de migração manual do PostgreSQL legado (TASK-043), retirada do GeoServer Cloud legado e GeoSIMM isolado",
    "https://github.com/ge21gt-repo/IDESP-devOps/pull/44"
   ]
+ ],
+ "outros": [
+  {
+   "titulo": "Outros trabalhos da semana: IDE SP 3D Jundiaí no banco de dados",
+   "autor": "Responsáveis: Sandro Laudares e Renato (XR Lab)",
+   "data": "Domingo, 13/12/2026",
+   "paragrafos": [
+    "No domingo, 13/12, publicamos o visualizador 3D de Jundiaí em https://idesp3d.ge21gt.cloud/mapas3d/, com build de produção e correções: ajustes no Leaflet, um ícone de 6,2 MB reduzido para 0,5 KB e ajustes de desempenho do Cesium.",
+    "Criamos um banco PostgreSQL 17 com PostGIS 3.5 na AWS com todos os dados 3D de Jundiaí, cerca de 6,3 GB: relevo MDS e MDT, nuvem de pontos em 3D Tiles, 15.992 edificações e camadas vetoriais, como os lotes, com 111.932 registros. Um servidor de tiles lê direto do banco e tem um CDN na frente. O app carrega todo o 3D do banco pelo CDN.",
+    "Medimos os tempos antes e depois. A carga do app a 20 Mbps caiu de 9,5 s para 3,6 s, e os bytes na abertura, de 17,2 MB para 3,2 MB. O tempo mediano de um tile ficou em cerca de 250 ms direto no servidor e em cerca de 10 ms pelo CDN. A vista completa do MDS caiu de 40 s para cerca de 3 s, a do MDT de 9,9 s para 0,57 s e a da nuvem de pontos de 5,4 s para 0,21 s. O GeoJSON de edificações caiu de 6,8 MB para 738 KB.",
+    "Entregamos também o relatório de tempos em PDF e um roteiro para levar os 645 municípios de SP ao 3D em 2027. O banco custa cerca de US$ 36 por mês, e o CDN é cobrado pelo uso."
+   ],
+   "grafico": {
+    "legenda": "Tempos medidos em segundos, antes e depois das mudanças",
+    "rotulos": [
+     "Carga do app a 20 Mbps",
+     "Vista completa MDS",
+     "Vista completa MDT",
+     "Nuvem de pontos"
+    ],
+    "series": [
+     {
+      "nome": "Antes",
+      "valores": [
+       9.5,
+       40,
+       9.9,
+       5.4
+      ]
+     },
+     {
+      "nome": "Depois",
+      "valores": [
+       3.6,
+       3,
+       0.57,
+       0.21
+      ]
+     }
+    ]
+   },
+   "link": [
+    "Visualizador 3D de Jundiaí",
+    "https://idesp3d.ge21gt.cloud/mapas3d/"
+   ]
+  }
  ]
 }
