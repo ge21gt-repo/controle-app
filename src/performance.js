@@ -53,7 +53,7 @@ function render(d){
   $("#perf").innerHTML=`
   <h2>${esc(d.titulo)}</h2>
   <p class="lead">${esc(d.resumo)}</p>
-  <nav class="toc">${SEC.map(([id,t])=>`<a href="#p-${id}">${t}</a>`).join("")}</nav>
+  <nav class="toc">${SEC.map(([id,t])=>`<a href="#p-${id}">${t}</a>`).join("")}${(d.outros||[]).map((o,i)=>`<a href="#p-outros${i}">${esc(o.titulo)}</a>`).join("")}</nav>
 
   <h3 id="p-resumo">Resumo da semana</h3>
   <p class="txt">${esc(d.resumoTexto)}</p>
@@ -89,6 +89,13 @@ function render(d){
 
   <h3 id="p-entregas">Principais entregas</h3>
   ${table(["Pessoa","Entrega","Link"],d.entregas.map(e=>[esc(e[0]),esc(e[1]),URLOK(e[2])?`<a href="${esc(e[2])}" target="_blank" rel="noopener">${esc(e[2].replace("https://","").replace("grupoge21.atlassian.net/browse/","Jira ").replace("github.com/ge21gt-repo/",""))}</a>`:""]),9)}
+
+  ${(d.outros||[]).map((o,i)=>`
+  <h3 id="p-outros${i}">${esc(o.titulo)}</h3>
+  <p class="cap">${esc(o.autor)}${o.data?", "+esc(o.data):""}</p>
+  ${o.paragrafos.map(t=>`<p class="txt">${esc(t)}</p>`).join("")}
+  ${o.grafico?`<div class="card" style="margin-top:12px"><p class="cap">${esc(o.grafico.legenda)}</p>${grouped(o.grafico.rotulos,o.grafico.series)}</div>`:""}
+  ${o.link?`<p class="txt"><a href="${esc(o.link[1])}" target="_blank" rel="noopener">${esc(o.link[0])}: ${esc(o.link[1])}</a></p>`:""}`).join("")}
 
   <p class="cap" style="margin-top:14px">Fontes: ${d.fontes.map(esc).join(" · ")}</p>`;
   $("#pGerado").textContent="Gerado em "+d.geradoEm.split("-").reverse().join("/");
